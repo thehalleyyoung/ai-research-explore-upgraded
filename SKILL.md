@@ -334,3 +334,14 @@ python3 scripts/doctor.py
 Refuses to delete destinations that do not look like this skill unless `--force`.
 See `references/uninstall_reinstall.md`.
 
+## Args Validation CLI
+
+Validate slash tails before orchestration:
+
+```bash
+python3 scripts/validate_args.py freeze current_research=commit:abc task_family=image-cls dataset=cifar10
+python3 scripts/validate_args.py --schema
+```
+
+Empty or thin args FAIL closed. See `references/validate_args.md`.
+

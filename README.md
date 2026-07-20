@@ -79,3 +79,11 @@ python3 scripts/baseline_freeze_check.py --root . write-freeze
 ```
 
 Details: `references/first_run_ux.md` and `templates/README.md`.
+
+## Args validation
+
+```bash
+python3 scripts/validate_args.py --schema
+```
+
+See `references/validate_args.md`.

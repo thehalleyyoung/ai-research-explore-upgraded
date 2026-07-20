@@ -435,3 +435,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Dual-install has no safe teardown. Add `uninstall.sh` with dry-run, look-alike safety checks, reinstall checklist, and docs so broken destinations can be cleared before reinstall.
+
+## Round 26 — T3-install-ux (buff)
+
+**Gap:** no safe uninstall/reinstall for dual-install
+
+**Addition:** Added uninstall.sh with dry-run/safety + uninstall_reinstall docs + eval + README/SKILL
+
+**Chars changed:** 8014 (min 1000)
+
+**Commit:** `c129429`
+
+
+### Ask (r27)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Slash args are accepted without validation. Add `scripts/validate_args.py` that fail-closes empty/thin intents and warns on unknown flags before explore orchestration.
