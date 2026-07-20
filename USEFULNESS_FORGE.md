@@ -588,3 +588,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Failures are unstructured. Add a failure taxonomy reference plus `classify_failure.py` so resume maps errors to recovery paths instead of blind retries.
+
+## Round 35 — T4-resume (buff)
+
+**Gap:** failures unstructured; no recovery taxonomy
+
+**Addition:** Added failure_taxonomy.md + classify_failure.py + eval + SKILL wire-in
+
+**Chars changed:** 6642 (min 1000)
+
+**Commit:** `a8cac21`
+
+
+### Ask (r36)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Missing artifacts force full re-runs. Add `recover_artifacts.py` inventory/backup/restore with checkpoint rewrite so partial progress can be salvaged.

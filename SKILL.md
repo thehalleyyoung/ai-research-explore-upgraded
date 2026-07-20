@@ -428,3 +428,13 @@ python3 scripts/classify_failure.py --list
 ```
 
 Write `failure.code` into checkpoints. See `references/failure_taxonomy.md`.
+
+## Partial Artifact Recovery
+
+```bash
+python3 scripts/recover_artifacts.py inventory --root .
+python3 scripts/recover_artifacts.py backup --root . --key explore_outputs --path explore_outputs
+python3 scripts/recover_artifacts.py restore --root . --key explore_outputs --path explore_outputs --write-checkpoint
+```
+
+See `references/partial_artifact_recovery.md`.
