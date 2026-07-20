@@ -26,6 +26,7 @@ DEFAULT_SUITES = [
     "evals/run_anchor_required_eval.py",
     "evals/run_fair_comparison_eval.py",
     "evals/run_comparison_docs_eval.py",
+    "evals/run_uninstall_eval.py",
 ]
 
 def run_suite(root: Path, rel: str) -> dict:

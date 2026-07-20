@@ -418,3 +418,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** First-run UX is unclear. Add `templates/campaign.default.json` plus first-run procedure in README/SKILL so a new automated research campaign can freeze from a known-good template.
 
+
+## Round 25 — T3-install-ux (buff)
+
+**Gap:** first-run UX unclear — no default campaign template
+
+**Addition:** Added templates/campaign.default.json + first_run_ux docs + README/SKILL first-run + eval
+
+**Chars changed:** 3444 (min 1000)
+
+**Commit:** `15b5e78`
+
+
+### Ask (r26)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Dual-install has no safe teardown. Add `uninstall.sh` with dry-run, look-alike safety checks, reinstall checklist, and docs so broken destinations can be cleared before reinstall.

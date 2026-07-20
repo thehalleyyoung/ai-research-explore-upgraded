@@ -16,6 +16,18 @@ bash install.sh ai-research-explore-upgraded
 Both destinations are verified (`SKILL.md`, verify scripts, harness). See
 `references/dual_install_verify.md`.
 
+
+## Uninstall / reinstall
+
+```bash
+bash uninstall.sh ai-research-explore-upgraded --dry-run
+bash uninstall.sh ai-research-explore-upgraded
+bash install.sh ai-research-explore-upgraded
+python3 scripts/doctor.py
+```
+
+See `references/uninstall_reinstall.md`.
+
 ## Slash invocation examples
 
 After install, invoke the skill slug:

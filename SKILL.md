@@ -319,3 +319,18 @@ Run `python3 scripts/doctor.py` after install to verify package scripts and dual
 ## First-Run Campaign Template
 
 Copy `templates/campaign.default.json` to `campaign.json`, replace `REPLACE_*` fields, validate, freeze, then explore. See `references/first_run_ux.md` and `templates/README.md`.
+
+## Uninstall / Reinstall
+
+Safe teardown of dual-install destinations:
+
+```bash
+bash uninstall.sh ai-research-explore-upgraded --dry-run
+bash uninstall.sh ai-research-explore-upgraded
+bash install.sh ai-research-explore-upgraded
+python3 scripts/doctor.py
+```
+
+Refuses to delete destinations that do not look like this skill unless `--force`.
+See `references/uninstall_reinstall.md`.
+
