@@ -418,3 +418,13 @@ Full operator checklist: `references/resume_procedure.md`.
 Related: `references/checkpoint.md`, `references/resume_campaign.md`,
 `references/campaign_state_schema.md`.
 
+## Failure Taxonomy
+
+Classify errors before resume:
+
+```bash
+python3 scripts/classify_failure.py --message "smoke_gate decision=FAIL"
+python3 scripts/classify_failure.py --list
+```
+
+Write `failure.code` into checkpoints. See `references/failure_taxonomy.md`.

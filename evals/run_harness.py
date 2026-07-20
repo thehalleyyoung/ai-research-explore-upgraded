@@ -35,6 +35,7 @@ DEFAULT_SUITES = [
     "evals/run_resume_campaign_eval.py",
     "evals/run_campaign_state_schema_eval.py",
     "evals/run_resume_procedure_eval.py",
+    "evals/run_failure_taxonomy_eval.py",
 ]
 
 def run_suite(root: Path, rel: str) -> dict:

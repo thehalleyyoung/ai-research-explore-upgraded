@@ -571,3 +571,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Resume was a one-liner in slash docs. Add a full SKILL Resume Procedure plus `references/resume_procedure.md` checklist covering locate → plan → drift-check → continue → checkpoint → verify.
+
+## Round 34 — T4-resume (buff)
+
+**Gap:** SKILL lacks end-to-end resume procedure
+
+**Addition:** Added resume_procedure.md + SKILL Resume Procedure section + README + eval
+
+**Chars changed:** 4550 (min 1000)
+
+**Commit:** `6890904`
+
+
+### Ask (r35)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Failures are unstructured. Add a failure taxonomy reference plus `classify_failure.py` so resume maps errors to recovery paths instead of blind retries.
