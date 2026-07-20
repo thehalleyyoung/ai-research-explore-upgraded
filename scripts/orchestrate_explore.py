@@ -46,6 +46,71 @@ DEFAULT_IDEA_GENERATION_POLICY = {
 }
 
 
+
+def _skill_scripts_dir() -> Path:
+    return Path(__file__).resolve().parent
+
+
+def maybe_run_idempotent_reentry(repo_path: Path, phase: str, force: bool) -> Dict[str, Any]:
+    """Soft wire-in: call idempotent_reentry when script exists."""
+    script = _skill_scripts_dir() / "idempotent_reentry.py"
+    if not script.is_file():
+        return {"decision": "PASS", "action": "proceed", "reason": "idempotent_reentry.py missing; skipped"}
+    cmd = [sys.executable, str(script), "--root", str(repo_path), "--phase", phase]
+    if force:
+        cmd.append("--force")
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        payload = json.loads(proc.stdout or "{}")
+    except json.JSONDecodeError:
+        payload = {"decision": "PASS", "raw": (proc.stdout or "")[-500:], "stderr": (proc.stderr or "")[-500:]}
+    payload["exit_code"] = proc.returncode
+    return payload
+
+
+def maybe_resume_plan(repo_path: Path, checkpoint_id: Optional[str]) -> Dict[str, Any]:
+    script = _skill_scripts_dir() / "resume_campaign.py"
+    if not script.is_file():
+        return {"decision": "FAIL", "error": "resume_campaign.py missing"}
+    cmd = [sys.executable, str(script), "--root", str(repo_path)]
+    if checkpoint_id:
+        cmd.extend(["--id", checkpoint_id])
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        return json.loads(proc.stdout or "{}")
+    except json.JSONDecodeError:
+        return {"decision": "FAIL", "error": "resume_campaign non-json", "raw": (proc.stdout or "")[-500:]}
+
+
+def maybe_write_explore_checkpoint(
+    repo_path: Path,
+    *,
+    campaign_id: str,
+    output_dir: Path,
+    status: str,
+    cursor: Optional[Dict[str, Any]] = None,
+    notes: str = "",
+) -> Dict[str, Any]:
+    script = _skill_scripts_dir() / "checkpoint.py"
+    if not script.is_file():
+        return {"decision": "SKIP", "reason": "checkpoint.py missing"}
+    cmd = [
+        sys.executable, str(script), "write",
+        "--root", str(repo_path),
+        "--campaign-id", campaign_id,
+        "--phase", "explore",
+        "--status", status,
+        "--artifact", f"explore_outputs={output_dir}",
+        "--cursor-json", json.dumps(cursor or {}),
+        "--notes", notes or "orchestrate_explore checkpoint",
+    ]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    try:
+        return json.loads(proc.stdout or "{}")
+    except json.JSONDecodeError:
+        return {"decision": "FAIL", "raw": (proc.stdout or "")[-500:], "stderr": (proc.stderr or "")[-500:]}
+
+
 def run_json(script: Path, args: List[str]) -> Dict[str, Any]:
     result = subprocess.run([sys.executable, str(script), *args], check=True, capture_output=True, text=True)
     return json.loads(result.stdout)
@@ -1900,9 +1965,30 @@ def main() -> int:
     parser.add_argument("--run-selected-variants", action="store_true", help="Execute a small number of exploratory variants through the trusted execution helpers.")
     parser.add_argument("--max-executed-variants", type=int, default=None, help="Maximum number of exploratory variants to execute when execution is enabled.")
     parser.add_argument("--variant-timeout", type=int, default=None, help="Timeout in seconds for each executed exploratory variant.")
+    parser.add_argument("--resume", action="store_true", help="Load resume_campaign plan before explore and attach to payload.")
+    parser.add_argument("--checkpoint-id", default="", help="Optional checkpoint id for --resume.")
+    parser.add_argument("--write-checkpoint", action="store_true", help="Write explore checkpoint after orchestration payload is built.")
+    parser.add_argument("--skip-idempotent-check", action="store_true", help="Skip idempotent_reentry guard.")
+    parser.add_argument("--force-phase-reentry", action="store_true", help="Pass --force to idempotent_reentry.")
     args = parser.parse_args()
 
     repo_path = Path(args.repo).resolve()
+
+    resume_plan: Dict[str, Any] = {}
+    idempotent_gate: Dict[str, Any] = {"decision": "PASS", "action": "proceed", "reason": "skipped"}
+    if not args.skip_idempotent_check:
+        idempotent_gate = maybe_run_idempotent_reentry(repo_path, "explore", force=args.force_phase_reentry)
+        if idempotent_gate.get("decision") == "SKIP":
+            print(json.dumps({"decision": "SKIP", "gate": "idempotent_reentry", "idempotent": idempotent_gate}, indent=2, ensure_ascii=False))
+            return 0
+        if idempotent_gate.get("decision") == "REFUSE":
+            print(json.dumps({"decision": "REFUSE", "gate": "idempotent_reentry", "idempotent": idempotent_gate}, indent=2, ensure_ascii=False))
+            return 4
+    if args.resume:
+        resume_plan = maybe_resume_plan(repo_path, args.checkpoint_id or None)
+        if resume_plan.get("decision") == "FAIL":
+            print(json.dumps({"decision": "FAIL", "gate": "resume_campaign", "resume": resume_plan}, indent=2, ensure_ascii=False))
+            return 1
     output_dir = Path(args.output_dir).resolve()
     analysis_output_dir = output_dir.parent / "analysis_outputs"
     analysis_output_dir.mkdir(parents=True, exist_ok=True)
@@ -2404,7 +2490,26 @@ def main() -> int:
         "human_checkpoint_reasons": checkpoint_reasons,
         "sota_claim_state": context["sota_claim_state"],
         "output_dir": str(output_dir),
+        "resume_plan": resume_plan,
+        "idempotent_gate": idempotent_gate,
     }
+    checkpoint_result: Dict[str, Any] = {"decision": "SKIP", "reason": "--write-checkpoint not set"}
+    if args.write_checkpoint:
+        campaign_id = str((campaign or {}).get("campaign_id") or (campaign or {}).get("task_family") or "explore")
+        cursor = {}
+        if isinstance(resume_plan, dict):
+            cursor = dict(resume_plan.get("cursor") or {})
+        if selected_idea:
+            cursor["selected_idea"] = selected_idea if isinstance(selected_idea, str) else (selected_idea.get("id") if isinstance(selected_idea, dict) else str(selected_idea))
+        checkpoint_result = maybe_write_explore_checkpoint(
+            repo_path,
+            campaign_id=campaign_id,
+            output_dir=output_dir,
+            status="ok",
+            cursor=cursor,
+            notes="orchestrate_explore --write-checkpoint",
+        )
+    payload["checkpoint_result"] = checkpoint_result
     print(json.dumps(payload, indent=2, ensure_ascii=False))
     return 0
 

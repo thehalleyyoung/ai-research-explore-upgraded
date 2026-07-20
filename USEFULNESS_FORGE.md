@@ -656,3 +656,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Crashed runs litter disk without checkpoint links. Add `orphan_run_cleanup.py` dry-run/apply scanner so unreferenced explore_runs can be removed safely.
+
+## Round 39 — T4-resume (buff)
+
+**Gap:** orphan explore runs litter disk without cleanup
+
+**Addition:** Added orphan_run_cleanup.py dry-run/apply + docs + eval
+
+**Chars changed:** 7110 (min 1000)
+
+**Commit:** `8e88732`
+
+
+### Ask (r40)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Resume tools were side scripts. Wire `--resume` / `--write-checkpoint` / idempotent guards into `orchestrate_explore.py` so the main explore entrypoint participates in checkpoint recovery.
