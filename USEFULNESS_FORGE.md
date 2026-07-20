@@ -384,3 +384,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Slash args are undocumented in frontmatter. Add args schema + CLI help text in SKILL.md and references/slash_args_schema.md so agents parse freeze/explore/verify/resume/audit intents consistently.
 
+
+## Round 23 — T3-install-ux (buff)
+
+**Gap:** slash args undocumented in frontmatter / agent metadata
+
+**Addition:** Added SKILL frontmatter argument-hint + slash_args_schema.md + openai.yaml hint + eval
+
+**Chars changed:** 4818 (min 1000)
+
+**Commit:** `6329ea1`
+
+### Ask (r24)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Users cannot tell if install/scripts are healthy. Add `scripts/doctor.py` that checks dual-install destinations, required scripts, and py_compile status without performing installs.
+

@@ -312,3 +312,6 @@ python3 scripts/doctor.py --help
 
 Full schema: `references/slash_args_schema.md`.
 
+## Doctor
+
+Run `python3 scripts/doctor.py` after install to verify package scripts and dual-install destinations. See `references/doctor.md`.
