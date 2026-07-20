@@ -174,3 +174,10 @@ python3 scripts/comparability_check.py --root . --require-protocol
 
 See `references/comparability_check_procedure.md`. Fixtures:
 `python3 evals/run_comparability_check_eval.py`.
+
+## Smoke Gate
+
+After code/config transplants, write `TRANSPLANT_SMOKE_REPORT.md` and run
+`python3 scripts/smoke_gate.py --root .` before broader execution. See
+`references/smoke_gate_procedure.md` and the executable section of
+`references/smoke-validation-policy.md`. Eval: `python3 evals/run_smoke_gate_eval.py`.

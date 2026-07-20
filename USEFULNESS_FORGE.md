@@ -44,3 +44,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Incumbent asks for COMPARABILITY_REPORT.md but does not machine-check fair-comparison substance. Add `comparability_check.py` that fails closed when baseline/metric/split/protocol tokens or explicit incomparability disclosures are missing — so automated research cannot claim lifts under mismatched conditions.
 
+
+## Round 3 — T1-verify (buff)
+
+**Gap:** COMPARABILITY_REPORT exists without machine-checked fair-comparison substance
+
+**Addition:** Added scripts/comparability_check.py + procedure + pass/fail fixtures and SKILL section
+
+**Chars changed:** 5737 (min 1000)
+
+**Commit:** `396a10b`
+
+### Ask (r4)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Incumbent smoke-validation-policy.md is advisory prose without an executable gate. Add `smoke_gate.py` that parses TRANSPLANT_SMOKE_REPORT.md status lines and fails closed on failed/missing structural checks before broader runs.
+

@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "id": "pass",
+      "root": "pass",
+      "expect": "PASS"
+    },
+    {
+      "id": "fail_missing",
+      "root": "fail_missing",
+      "expect": "FAIL"
+    },
+    {
+      "id": "fail_blocked",
+      "root": "fail_blocked",
+      "expect": "FAIL"
+    }
+  ]
+}
