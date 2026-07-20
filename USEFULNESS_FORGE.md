@@ -265,3 +265,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** No offline end-to-end smoke across verify+schema+harness. Add `scripts/smoke_e2e.py` that runs a fixture campaign through schema→completeness→verify_phase without network.
 
+
+## Round 16 — T2-scripts-evals (buff)
+
+**Gap:** no offline end-to-end smoke across verify pipeline
+
+**Addition:** Added smoke_e2e.py chaining schema→completeness→verify_phase + ok/bad fixtures + eval + docs
+
+**Chars changed:** 3929 (min 1000)
+
+**Commit:** `8139ce4`
+
+### Ask (r17)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Harness results are ephemeral. Add `scripts/suite_stamp.py` + scorecard JSON so each harness run is stamped with suite versions and a rollup scorecard for measurable upgrade tracking.
+

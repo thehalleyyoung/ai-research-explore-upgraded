@@ -257,3 +257,7 @@ See `references/idea_rank_replay.md`. Eval: `python3 evals/run_idea_rank_replay_
 ## Offline Smoke E2E
 
 `python3 scripts/smoke_e2e.py --root <fixture>` chains schema→completeness→verify_phase. See `references/smoke_e2e.md`. Eval: `python3 evals/run_smoke_e2e_eval.py`.
+
+## Suite Stamp + Scorecard
+
+`python3 scripts/suite_stamp.py` writes `evals/review/suite_stamp.json` and `scorecard.json`. See `references/suite_stamp_scorecard.md`. Eval: `python3 evals/run_suite_stamp_eval.py`.

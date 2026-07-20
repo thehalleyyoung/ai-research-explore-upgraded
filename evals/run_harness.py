@@ -22,6 +22,7 @@ DEFAULT_SUITES = [
     "evals/run_source_lookup_mock_eval.py",
     "evals/run_write_outputs_schema_eval.py",
     "evals/run_smoke_e2e_eval.py",
+    "evals/run_suite_stamp_eval.py",
 ]
 
 def run_suite(root: Path, rel: str) -> dict:

@@ -1,0 +1,17 @@
+{
+  "decision": "FAIL",
+  "suites_run": 2,
+  "suites_failed": 1,
+  "results": [
+    {
+      "suite": "evals/run_verify_gate_eval.py",
+      "decision": "PASS",
+      "seconds": 0.1
+    },
+    {
+      "suite": "evals/run_claim_ledger_eval.py",
+      "decision": "FAIL",
+      "seconds": 0.1
+    }
+  ]
+}

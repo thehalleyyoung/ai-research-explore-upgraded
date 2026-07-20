@@ -1,0 +1,16 @@
+{
+  "scorecard_keys": [
+    "passed",
+    "failed",
+    "skipped",
+    "total",
+    "pass_rate",
+    "decision"
+  ],
+  "stamp_keys": [
+    "version",
+    "created_at",
+    "harness_decision",
+    "suites"
+  ]
+}
