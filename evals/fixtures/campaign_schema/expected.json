@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "id": "valid",
+      "path": "valid/campaign.json",
+      "expect": "PASS"
+    },
+    {
+      "id": "invalid_missing",
+      "path": "invalid_missing/campaign.json",
+      "expect": "FAIL"
+    },
+    {
+      "id": "invalid_novelty",
+      "path": "invalid_novelty/campaign.json",
+      "expect": "FAIL"
+    }
+  ]
+}

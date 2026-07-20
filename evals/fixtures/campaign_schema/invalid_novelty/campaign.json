@@ -1,0 +1,10 @@
+{
+  "current_research": "val-current_research",
+  "task_family": "val-task_family",
+  "dataset": "val-dataset",
+  "benchmark": "val-benchmark",
+  "evaluation_source": "val-evaluation_source",
+  "sota_reference": "val-sota_reference",
+  "compute_budget": "val-compute_budget",
+  "novelty_proven": true
+}

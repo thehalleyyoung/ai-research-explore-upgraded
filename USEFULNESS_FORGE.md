@@ -180,3 +180,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Eval runners are scattered. Add a unified `evals/run_harness.py` that discovers fixture suites, runs them deterministically, and emits a machine-readable summary so upgrades are measurable vs the incumbent's untested prose workflow.
 
+
+## Round 11 — T2-scripts-evals (buff)
+
+**Gap:** no unified deterministic eval harness — upgrades unmeasurable
+
+**Addition:** Added evals/run_harness.py + README + harness meta-eval + SKILL Eval Harness section
+
+**Chars changed:** 3084 (min 1000)
+
+**Commit:** `d57f180`
+
+### Ask (r12)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Campaign JSON can be malformed while prose still proceeds. Add `scripts/campaign_schema_validate.py` with golden fixtures for valid/invalid freeze schemas so automation fail-closes before expensive explore work.
+

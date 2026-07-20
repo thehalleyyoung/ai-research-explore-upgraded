@@ -234,3 +234,8 @@ bash scripts/run_verify_after_explore.sh .
 Integration notes: `references/verify_phase_integration.md`. Keep
 `orchestrate_explore.py` for planning/execution; append verify_phase as the
 independent closeout gate. Eval: `python3 evals/run_verify_phase_eval.py`.
+
+## Campaign Schema Validation
+
+Before explore work: `python3 scripts/campaign_schema_validate.py --campaign campaign.json`.
+See `references/campaign_schema_validation.md`. Eval: `python3 evals/run_campaign_schema_eval.py`.

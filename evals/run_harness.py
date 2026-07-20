@@ -16,6 +16,8 @@ DEFAULT_SUITES = [
     "evals/run_scientific_claim_audit_eval.py",
     "evals/run_pre_done_status_eval.py",
     "evals/run_verify_phase_eval.py",
+    "evals/run_campaign_schema_eval.py",
+    "evals/run_harness_meta_eval.py",
 ]
 
 def run_suite(root: Path, rel: str) -> dict:

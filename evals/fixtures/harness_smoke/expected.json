@@ -1,0 +1,6 @@
+{
+  "min_suites": 5,
+  "must_include": [
+    "evals/run_verify_gate_eval.py"
+  ]
+}
