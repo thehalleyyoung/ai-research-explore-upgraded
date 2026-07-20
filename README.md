@@ -88,3 +88,7 @@ python3 scripts/validate_args.py --schema
 ```
 
 See `references/validate_args.md`.
+
+## Agent metadata
+
+See `agents/openai.yaml` and `references/agent_yaml_polish.md`.

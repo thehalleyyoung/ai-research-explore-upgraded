@@ -486,3 +486,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** COMPARISON omitted install UX and destination failures were cryptic. Add Install UX matrix + `install_error_catalog.md` and coded DESTINATION_* errors with remediations in install.sh.
+
+## Round 29 — T3-install-ux (buff)
+
+**Gap:** COMPARISON lacks install UX; dest errors cryptic
+
+**Addition:** Added COMPARISON Install UX section + install_error_catalog + DESTINATION_* codes in install.sh + eval
+
+**Chars changed:** 5194 (min 1000)
+
+**Commit:** `8221dfc`
+
+
+### Ask (r30)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Agent YAML was a thin prompt stub. Polish `agents/openai.yaml` with invocation examples, install/uninstall/doctor/smoke pointers, icons, and sync rules so host UIs expose the full T3 install UX.

@@ -361,3 +361,9 @@ Missing destinations emit explicit remediations. See `references/post_install_sm
 Missing or incomplete dual-install destinations use codes `DESTINATION_MISSING`,
 `DESTINATION_MISSING_PARENT`, and `DESTINATION_INCOMPLETE`. See
 `references/install_error_catalog.md` and `COMPARISON.md` § Install UX (T3).
+
+## Agent YAML
+
+Host metadata lives in `agents/openai.yaml` (argument_hint, invocation_examples,
+install script pointers, icons). Keep it synced with SKILL frontmatter. See
+`references/agent_yaml_polish.md`.

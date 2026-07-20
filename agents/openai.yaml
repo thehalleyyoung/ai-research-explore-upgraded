@@ -1,8 +1,32 @@
 display_name: AI Research Explore (Upgraded)
-short_description: Candidate-only automated software research with verify gates and dual-install UX.
+short_description: >-
+  Candidate-only automated software research with verify gates, dual-install UX,
+  args validation, and post-install smoke.
+interface:
+  display_name: AI Research Explore (Upgraded)
+  short_description: Freeze → explore → verify with fail-closed gates.
+  brand_color: "#0F4C5C"
+  icon_small: ./assets/icon-small.svg
+  icon_large: ./assets/icon-large.svg
 default_prompt: |
   Use current_research as the explicit exploratory context. Prefer intents
-  freeze|explore|verify|resume|audit. Coordinate isolated code/run exploration
-  conservatively, treat novelty as a hypothesis, write explore_outputs, and run
-  verify_phase before any done language. Never claim novelty proof.
+  freeze|explore|verify|resume|audit. Before acting, mentally map slash tails
+  through scripts/validate_args.py expectations. Coordinate isolated code/run
+  exploration conservatively, treat novelty as a hypothesis, write explore_outputs,
+  and run verify_phase before any done language. After install, prefer
+  doctor + post_install_smoke before first freeze. Never claim novelty proof.
 argument_hint: "[freeze|explore|verify|resume|audit] [campaign fields or flags]"
+invocation_examples:
+  - "/ai-research-explore-upgraded freeze current_research=commit:abc task_family=image-cls dataset=cifar10"
+  - "/ai-research-explore-upgraded explore candidates on frozen campaign; write explore_outputs"
+  - "/ai-research-explore-upgraded verify --require-smoke --require-claim-ledger"
+  - "/ai-research-explore-upgraded resume from last checkpoint / explore_outputs"
+  - "/ai-research-explore-upgraded audit claims via claim_ledger"
+install:
+  dual: true
+  script: install.sh
+  uninstall: uninstall.sh
+  doctor: scripts/doctor.py
+  smoke: scripts/post_install_smoke.py
+  validate_args: scripts/validate_args.py
+  error_catalog: references/install_error_catalog.md
