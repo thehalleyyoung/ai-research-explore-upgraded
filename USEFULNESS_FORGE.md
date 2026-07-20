@@ -350,3 +350,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Dual-install exists but post-install verification is thin. Harden install.sh to verify SKILL.md + key scripts in both Claude and Cursor destinations and emit an install receipt.
 
+
+## Round 21 — T3-install-ux (buff)
+
+**Gap:** dual-install post-verify thin — destinations can be incomplete
+
+**Addition:** Hardened install.sh with REQUIRED_REL verify for both destinations + receipt + docs + eval
+
+**Chars changed:** 4478 (min 1000)
+
+**Commit:** `bd1efcf`
+
+### Ask (r22)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Slash UX is a one-liner. Expand README with concrete `/ai-research-explore-upgraded` argument examples for campaign freeze, verify, and resume-oriented automated research.
+

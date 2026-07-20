@@ -1,6 +1,9 @@
 # ai-research-explore-upgraded
 
-Upgraded fork of `lllllllama/rigorpilot-skills@ai-research-explore` — marketplace skill (adoption floor; popular OK) made substantially more useful.
+Upgraded fork of `lllllllama/rigorpilot-skills@ai-research-explore` for **automated
+software research** with verification gates, deterministic evals, and dual-install UX.
+
+Does **not** prove novelty or SOTA — it fail-closes incomplete evidence packaging.
 
 ## Install (Claude + Cursor)
 
@@ -10,15 +13,35 @@ cd ai-research-explore-upgraded
 bash install.sh ai-research-explore-upgraded
 ```
 
-## Use (after install)
+Both destinations are verified (`SKILL.md`, verify scripts, harness). See
+`references/dual_install_verify.md`.
+
+## Slash invocation examples
+
+After install, invoke the skill slug:
 
 ```text
-/ai-research-explore-upgraded <describe your task>
+/ai-research-explore-upgraded freeze campaign from current_research=commit:abc123 task_family=image-cls dataset=cifar10 benchmark=top1
 ```
 
-## Upstream
+```text
+/ai-research-explore-upgraded explore candidate ideas on frozen campaign; write explore_outputs; do not claim done
+```
 
-See `UPSTREAM.md`. Upgrade plan: `UPGRADE_PLAN.md`. Forge log: `USEFULNESS_FORGE.md`.
+```text
+/ai-research-explore-upgraded verify -- run scripts/verify_phase.py --require-smoke --require-claim-ledger before any done language
+```
+
+```text
+/ai-research-explore-upgraded resume -- check baseline_freeze_check then continue from last explore_outputs
+```
+
+```text
+/ai-research-explore-upgraded audit claims -- claim_ledger audit + scientific_claim_audit; fail closed on unverified
+```
+
+Args are natural-language; the skill maps them onto campaign freeze, explore,
+and verify procedures in `SKILL.md`.
 
 ## Eval harness
 
@@ -26,4 +49,8 @@ See `UPSTREAM.md`. Upgrade plan: `UPGRADE_PLAN.md`. Forge log: `USEFULNESS_FORGE
 python3 evals/run_harness.py
 ```
 
-See `COMPARISON.md` for with/without vs incumbent and honest non-claims.
+See `COMPARISON.md` for with/without vs incumbent.
+
+## Upstream
+
+See `UPSTREAM.md`. Upgrade plan: `UPGRADE_PLAN.md`. Forge log: `USEFULNESS_FORGE.md`.
