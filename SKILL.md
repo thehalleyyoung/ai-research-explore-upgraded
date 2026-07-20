@@ -121,4 +121,31 @@ schema and artifact expectations.
   evaluation, baseline, ablation, metric, checkpoint, or dataset details matter.
 - Use `scripts/orchestrate_explore.py` and `scripts/write_outputs.py` for the
   existing deterministic artifact workflow.
+- Load `references/verify_gate_contract.md` before claiming campaign done; run
+  `scripts/verify_gate.py` as an independent false-done check.
+
+## Verify Gate (before done)
+
+Do not treat the presence of `explore_outputs/` as success. Before any done,
+success, or SOTA language:
+
+1. Ensure `SCIENTIFIC_CHANGELOG.md` and `COMPARABILITY_REPORT.md` are non-empty
+   and the comparability report names baseline, metric, and split.
+2. When code or runs were touched, attach `TRANSPLANT_SMOKE_REPORT.md` and pass
+   `--require-smoke`.
+3. Keep claims in `CLAIM_LEDGER.json` at `verified`, `retracted`, or `deferred`
+   before tightening with `--require-claim-ledger`.
+4. Run:
+
+```bash
+python3 scripts/verify_gate.py --root . --require-smoke --require-claim-ledger
+```
+
+5. Exit code `1` or `"decision": "FAIL"` means the campaign is **not done**.
+   Fix artifacts; do not narrate around the gate.
+
+Proof fixtures live under `evals/fixtures/verify_gate/` (with/without/claimed
+done fail). Run `python3 evals/run_verify_gate_eval.py` to replay PASS/FAIL
+expectations. This gate does not prove novelty; it only blocks incomplete
+evidence packaging before automated software research closes a campaign.
 

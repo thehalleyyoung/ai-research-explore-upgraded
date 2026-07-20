@@ -1,0 +1,22 @@
+{
+  "cases": [
+    {
+      "id": "with_gate",
+      "root": "with_gate",
+      "args": ["--require-smoke", "--require-claim-ledger"],
+      "expect": "PASS"
+    },
+    {
+      "id": "without_gate",
+      "root": "without_gate",
+      "args": [],
+      "expect": "FAIL"
+    },
+    {
+      "id": "claimed_done_fail",
+      "root": "claimed_done_fail",
+      "args": [],
+      "expect": "FAIL"
+    }
+  ]
+}

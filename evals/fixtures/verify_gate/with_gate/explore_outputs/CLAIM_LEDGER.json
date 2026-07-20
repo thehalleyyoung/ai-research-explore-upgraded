@@ -1,0 +1,10 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Activation swap may improve accuracy on frozen split",
+      "status": "deferred",
+      "evidence": ["smoke only"]
+    }
+  ]
+}
