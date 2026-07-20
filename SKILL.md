@@ -162,3 +162,15 @@ python3 scripts/verify_gate.py --root . --require-claim-ledger
 
 Statuses allowed at done: `verified`, `retracted`, `deferred`. `verified` requires
 non-empty evidence. Replay fixtures: `python3 evals/run_claim_ledger_eval.py`.
+
+
+## Comparability Check
+
+Before any lift language, run:
+
+```bash
+python3 scripts/comparability_check.py --root . --require-protocol
+```
+
+See `references/comparability_check_procedure.md`. Fixtures:
+`python3 evals/run_comparability_check_eval.py`.

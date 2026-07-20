@@ -27,3 +27,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Incumbent prose can assert gains without a structured claim↔evidence ledger. Add `claim_ledger.py` plus an evidence contract so every scientific claim is tracked as verified/deferred/retracted with citations — fail-closed when unverified claims remain at done time.
 
+
+## Round 2 — T1-verify (buff)
+
+**Gap:** incumbent narrates gains without structured claim↔evidence ledger
+
+**Addition:** Added scripts/claim_ledger.py + claim_evidence_contract.md + SKILL Claim Ledger section + clean/unverified fixtures and run_claim_ledger_eval.py
+
+**Chars changed:** 10172 (min 1000)
+
+**Commit:** `8b0576d`
+
+### Ask (r3)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Incumbent asks for COMPARABILITY_REPORT.md but does not machine-check fair-comparison substance. Add `comparability_check.py` that fails closed when baseline/metric/split/protocol tokens or explicit incomparability disclosures are missing — so automated research cannot claim lifts under mismatched conditions.
+
