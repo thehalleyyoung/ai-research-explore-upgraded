@@ -29,6 +29,7 @@ DEFAULT_SUITES = [
     "evals/run_uninstall_eval.py",
     "evals/run_validate_args_eval.py",
     "evals/run_post_install_smoke_eval.py",
+    "evals/run_comparison_install_eval.py",
 ]
 
 def run_suite(root: Path, rel: str) -> dict:

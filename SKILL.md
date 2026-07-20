@@ -356,3 +356,8 @@ python3 scripts/post_install_smoke.py --skip-dest   # package CI
 
 Missing destinations emit explicit remediations. See `references/post_install_smoke.md`.
 
+## Install Error Catalog
+
+Missing or incomplete dual-install destinations use codes `DESTINATION_MISSING`,
+`DESTINATION_MISSING_PARENT`, and `DESTINATION_INCOMPLETE`. See
+`references/install_error_catalog.md` and `COMPARISON.md` § Install UX (T3).

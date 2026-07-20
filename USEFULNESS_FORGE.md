@@ -469,3 +469,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Install verify only checks file presence. Add `post_install_smoke.py` that compiles critical scripts, runs doctor skip-dest, validates args schema, and emits clear missing-destination remediations.
+
+## Round 28 — T3-install-ux (buff)
+
+**Gap:** install verify presence-only; no post-install smoke
+
+**Addition:** Added post_install_smoke.py + docs + eval + install.sh next-step + SKILL/README
+
+**Chars changed:** 7023 (min 1000)
+
+**Commit:** `dee7396`
+
+
+### Ask (r29)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** COMPARISON omitted install UX and destination failures were cryptic. Add Install UX matrix + `install_error_catalog.md` and coded DESTINATION_* errors with remediations in install.sh.

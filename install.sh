@@ -46,9 +46,22 @@ run_dual() {
 verify_dest() {
   local dest="$1"
   local missing=0
+  local parent
+  parent="$(dirname "$dest")"
+  if [ ! -d "$parent" ]; then
+    echo "error: DESTINATION_MISSING_PARENT: skills parent dir does not exist: $parent" >&2
+    echo "hint: mkdir -p "$parent" then re-run bash install.sh $NAME" >&2
+    return 1
+  fi
+  if [ ! -d "$dest" ]; then
+    echo "error: DESTINATION_MISSING: expected install tree at $dest" >&2
+    echo "hint: dual-install did not create destination; check install_skill_dual.sh output" >&2
+    return 1
+  fi
   for rel in "${REQUIRED_REL[@]}"; do
     if [ ! -e "$dest/$rel" ]; then
-      echo "MISSING in $dest: $rel" >&2
+      echo "error: DESTINATION_INCOMPLETE: MISSING in $dest: $rel" >&2
+      echo "hint: bash uninstall.sh $NAME && bash install.sh $NAME" >&2
       missing=1
     fi
   done
