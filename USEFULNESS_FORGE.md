@@ -61,3 +61,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Incumbent smoke-validation-policy.md is advisory prose without an executable gate. Add `smoke_gate.py` that parses TRANSPLANT_SMOKE_REPORT.md status lines and fails closed on failed/missing structural checks before broader runs.
 
+
+## Round 4 — T1-verify (buff)
+
+**Gap:** smoke-validation-policy is advisory prose without executable fail-closed gate
+
+**Addition:** Added scripts/smoke_gate.py + procedure + wired smoke-validation-policy + fixtures/eval + SKILL section
+
+**Chars changed:** 4994 (min 1000)
+
+**Commit:** `e67e915`
+
+### Ask (r5)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Incumbent treats literature contrast as narrative optional. Add `literature_contrast_gate.py` requiring an explicit contrast artifact with cited seeds, overlap notes, and non-novelty disclaimer before any novelty-adjacent language — still without proving novelty.
+

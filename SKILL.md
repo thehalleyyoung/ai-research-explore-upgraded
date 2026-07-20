@@ -181,3 +181,10 @@ After code/config transplants, write `TRANSPLANT_SMOKE_REPORT.md` and run
 `python3 scripts/smoke_gate.py --root .` before broader execution. See
 `references/smoke_gate_procedure.md` and the executable section of
 `references/smoke-validation-policy.md`. Eval: `python3 evals/run_smoke_gate_eval.py`.
+
+## Literature Contrast Gate
+
+Before novelty-adjacent language, write `explore_outputs/LITERATURE_CONTRAST.md`
+and run `python3 scripts/literature_contrast_gate.py --root .`. See
+`references/literature_contrast_gate.md`. This is packaging verification, not
+novelty proof. Eval: `python3 evals/run_literature_contrast_eval.py`.
