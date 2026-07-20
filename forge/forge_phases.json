@@ -1,0 +1,90 @@
+{
+  "schema": "skillremix.forge_phases.v1",
+  "forge_rounds": 30,
+  "min_chars_per_round": 1000,
+  "phases": [
+    {
+      "id": "P1-unify",
+      "kind": "unify",
+      "title": "Unification \u2014 more than the sum of its parts",
+      "rounds": [
+        1,
+        10
+      ],
+      "n_rounds": 10,
+      "job": "Wire members/surfaces into one coherent whole: shared handoff, verify-before-done, cross-refs, emergent pipeline capability. Strictly more than juxtaposed parts.",
+      "done_when": "unify_wholeness predicates pass (or are within one round of PASS)",
+      "surfaces_planned": [
+        "procedure",
+        "code",
+        "proof",
+        "docs"
+      ],
+      "unify": true,
+      "linked_gap_ids": [],
+      "success_signal": "unify_wholeness predicates pass (or are within one round of PASS)"
+    },
+    {
+      "id": "P2-enhance",
+      "kind": "enhance",
+      "title": "Focused enhanced abilities",
+      "rounds": [
+        11,
+        20
+      ],
+      "n_rounds": 10,
+      "job": "Add sharp, user-facing capabilities that the unified whole enables \u2014 depth vs neighbors, operator UX, domain leverage \u2014 not more glue for glue's sake.",
+      "done_when": "\u22651 enhanced ability demonstrably changes outcome vs incumbent/neighbors",
+      "surfaces_planned": [
+        "procedure",
+        "code",
+        "docs",
+        "ux"
+      ],
+      "unify": false,
+      "linked_gap_ids": [],
+      "success_signal": "\u22651 enhanced ability demonstrably changes outcome vs incumbent/neighbors"
+    },
+    {
+      "id": "P3-metrics",
+      "kind": "metrics",
+      "title": "Undeniable reproducible metrics (+ fix when not best)",
+      "rounds": [
+        21,
+        25
+      ],
+      "n_rounds": 5,
+      "job": "Produce non-falsified, reproducible metrics that the package is best in some stated way. If a run fails to outperform the baseline, write why, then fix the product or narrow the claim until the metric is honest and reproducible.",
+      "done_when": "METRICS.md (or evals card) has a reproducible command, baseline, result, and either a held 'best in X' claim or a documented fix loop that restored the claim",
+      "surfaces_planned": [
+        "proof",
+        "code",
+        "docs"
+      ],
+      "unify": false,
+      "linked_gap_ids": [],
+      "success_signal": "METRICS.md (or evals card) has a reproducible command, baseline, result, and either a held 'best in X' claim or a documented fix loop that restored the claim"
+    },
+    {
+      "id": "P4-awesome",
+      "kind": "awesome",
+      "title": "Awesome real-world proof",
+      "rounds": [
+        26,
+        30
+      ],
+      "n_rounds": 5,
+      "job": "Actually build something awesome with the skill \u2014 e.g. a finished novel for writing \u2014 OR, for verification tools, discover a bug in someone else's public repo (GitHub/Bitbucket/etc.) you are \u226599% confident is real and that could not have been found without this tool.",
+      "done_when": "AWESOME_PROOF.md cites the artifact path or public bug URL + confidence + necessity",
+      "surfaces_planned": [
+        "proof",
+        "procedure",
+        "docs"
+      ],
+      "unify": false,
+      "linked_gap_ids": [],
+      "success_signal": "AWESOME_PROOF.md cites the artifact path or public bug URL + confidence + necessity"
+    }
+  ],
+  "note": "Replaces legacy T1\u2013T5 theme ladder. Round ranges are fixed."
+}

@@ -49,13 +49,13 @@ usefulness. It does **not** prove novelty, SOTA, or trusted reproduction.
 | Uninstall | None | `uninstall.sh` with look-alike safety |
 | First-run template | None | `templates/campaign.default.json` |
 | Slash examples | One-liner | README + docs + frontmatter hint |
-| Destination errors | Cryptic | `DESTINATION_*` codes + catalog |
+| Destination errors | Cryptic | `DESTINATION_MISSING` / `DESTINATION_MISSING_PARENT` / `DESTINATION_INCOMPLETE` + catalog |
 
 ### Missing destination error catalog
 
 | Symptom | Emitter | Remediation |
 |---------|---------|-------------|
-| Dest missing after install | install/smoke | `bash install.sh <name>` |
+| Dest missing after install | `DESTINATION_MISSING` | `bash install.sh <name>` |
 | Dest incomplete | `DESTINATION_INCOMPLETE` | uninstall → install |
 | Doctor dest FAIL | `doctor.py` | fix `--name` or reinstall |
 | Wrong-skill uninstall refuse | `uninstall.sh` | correct name or `--force` |
@@ -110,8 +110,9 @@ python3 evals/run_metrics_fixtures_eval.py
 
 ### What we still do **not** claim
 
-Metrics measure **packaging usefulness** (gates, resume, budgets, local
-hit-rate) — not scientific novelty, SOTA, or trusted reproduction.
+This upgrade does **not** claim scientific novelty, SOTA, or trusted
+reproduction. Metrics measure **packaging usefulness** (gates, resume,
+budgets, local hit-rate) only.
 
 ## With vs without (local fixtures)
 

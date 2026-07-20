@@ -1,0 +1,11 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "text": "Candidate A smoke-eval top1 >= baseline on toy subset",
+      "status": "supported",
+      "evidence": ["explore_outputs/smoke_metrics.json"],
+      "scope": "toy-subset-only"
+    }
+  ]
+}

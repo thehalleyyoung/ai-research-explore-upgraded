@@ -28,7 +28,13 @@ python3 scripts/doctor.py
 
 See `references/uninstall_reinstall.md`.
 
-## Slash invocation examples
+## Use (after install)
+
+```text
+/ai-research-explore-upgraded freeze campaign from current_research=commit:abc123 task_family=image-cls dataset=cifar10 benchmark=top1
+```
+
+### Slash invocation examples
 
 After install, invoke the skill slug:
 

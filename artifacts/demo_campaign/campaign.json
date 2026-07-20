@@ -1,0 +1,12 @@
+{
+  "schema": "research_campaign.v1",
+  "current_research": "commit:demo-anchor-0001",
+  "task_family": "image-classification",
+  "dataset": "cifar10-toy-subset",
+  "benchmark": "top1-accuracy",
+  "evaluation_source": "local-smoke-eval",
+  "sota_reference": "incumbent-baseline-not-global",
+  "compute_budget": {"max_gpu_hours": 0.1, "max_trials": 2},
+  "authorization": "candidate-only-explore",
+  "notes": "Demo pack for AWESOME_PROOF — not a scientific result."
+}

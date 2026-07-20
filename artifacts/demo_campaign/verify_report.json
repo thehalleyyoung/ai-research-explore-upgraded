@@ -1,0 +1,5 @@
+{
+  "decision": "PASS",
+  "gates": ["campaign_schema", "claim_ledger", "comparability", "artifact_completeness"],
+  "notes": "Demo artifact for AWESOME_PROOF.md"
+}

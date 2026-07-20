@@ -843,3 +843,14 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** COMPARISON was fragmented across rounds. Rewrite it as a comprehensive T1–T5 capability matrix with install/resume/metrics fixtures, adopter entrypoints, and honest non-claims — closing the forge.
+
+## Round 50 — T5-metrics (buff)
+
+**Gap:** COMPARISON fragmented; need comprehensive T1–T5 matrix
+
+**Addition:** Rewrote COMPARISON.md as full T1–T5 matrix + fixtures + entrypoints + eval; closed forge
+
+**Chars changed:** 9744 (min 1000)
+
+**Commit:** `dfe4dbe`
+
