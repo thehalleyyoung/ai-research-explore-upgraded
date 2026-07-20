@@ -724,3 +724,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Campaigns overrun wall time and cost silently. Add `budget_track.py` init/add/check with latency snapshots and BUDGET_EXHAUSTED fail-closed checks.
+
+## Round 43 — T5-metrics (buff)
+
+**Gap:** no latency/cost budget tracking
+
+**Addition:** Added budget_track.py init/add/check + latency snapshot + docs + eval
+
+**Chars changed:** 8269 (min 1000)
+
+**Commit:** `1339fc1`
+
+
+### Ask (r44)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Idea success is unmeasured. Add `idea_hit_rate.py` computing improved/executed rates into `metrics/idea_hit_rate.json` for rollup consumption.

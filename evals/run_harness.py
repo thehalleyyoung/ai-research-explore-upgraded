@@ -44,6 +44,7 @@ DEFAULT_SUITES = [
     "evals/run_metrics_rollup_eval.py",
     "evals/run_usefulness_scorecard_eval.py",
     "evals/run_budget_track_eval.py",
+    "evals/run_idea_hit_rate_eval.py",
 ]
 
 def run_suite(root: Path, rel: str) -> dict:

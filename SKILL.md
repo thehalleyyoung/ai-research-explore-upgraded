@@ -493,3 +493,11 @@ python3 scripts/budget_track.py check --root .
 ```
 
 See `references/budget_track.md`.
+
+## Idea Hit-Rate
+
+```bash
+python3 scripts/idea_hit_rate.py --root . --executed-id idea-1 --improved-id idea-1
+```
+
+Writes `metrics/idea_hit_rate.json`. See `references/idea_hit_rate.md`.
