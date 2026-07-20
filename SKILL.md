@@ -457,3 +457,12 @@ Offline with/without checkpoint trees:
 - `evals/fixtures/resume/without_checkpoint` → FAIL (no checkpoint)
 
 See `references/resume_fixtures.md`.
+
+## Orphan Run Cleanup
+
+```bash
+python3 scripts/orphan_run_cleanup.py --root .          # dry-run
+python3 scripts/orphan_run_cleanup.py --root . --apply  # delete orphans
+```
+
+See `references/orphan_run_cleanup.md`.

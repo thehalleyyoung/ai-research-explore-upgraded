@@ -639,3 +639,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Resume paths are untested offline. Add with/without checkpoint fixtures under evals/fixtures/resume and a dedicated eval so harness proves FAIL vs PASS/BLOCKED.
+
+## Round 38 — T4-resume (buff)
+
+**Gap:** no with/without resume eval fixtures
+
+**Addition:** Added resume with/without fixtures + eval + COMPARISON/SKILL docs
+
+**Chars changed:** 4458 (min 1000)
+
+**Commit:** `40fc5d5`
+
+
+### Ask (r39)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Crashed runs litter disk without checkpoint links. Add `orphan_run_cleanup.py` dry-run/apply scanner so unreferenced explore_runs can be removed safely.

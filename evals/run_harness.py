@@ -39,6 +39,7 @@ DEFAULT_SUITES = [
     "evals/run_recover_artifacts_eval.py",
     "evals/run_idempotent_reentry_eval.py",
     "evals/run_resume_fixtures_eval.py",
+    "evals/run_orphan_cleanup_eval.py",
 ]
 
 def run_suite(root: Path, rel: str) -> dict:
