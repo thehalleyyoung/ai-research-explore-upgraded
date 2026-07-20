@@ -261,3 +261,7 @@ See `references/idea_rank_replay.md`. Eval: `python3 evals/run_idea_rank_replay_
 ## Suite Stamp + Scorecard
 
 `python3 scripts/suite_stamp.py` writes `evals/review/suite_stamp.json` and `scorecard.json`. See `references/suite_stamp_scorecard.md`. Eval: `python3 evals/run_suite_stamp_eval.py`.
+
+## Anchor Required Gate
+
+Fail-closed without durable `current_research`: `python3 scripts/anchor_required_gate.py --campaign campaign.json`. See `references/anchor_required_gate.md`. Eval: `python3 evals/run_anchor_required_eval.py`.

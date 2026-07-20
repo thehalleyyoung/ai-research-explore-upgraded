@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "id": "with",
+      "path": "with_anchor.json",
+      "expect": "PASS"
+    },
+    {
+      "id": "missing",
+      "path": "missing_anchor.json",
+      "expect": "FAIL"
+    },
+    {
+      "id": "empty",
+      "path": "empty_anchor.json",
+      "expect": "FAIL"
+    }
+  ]
+}

@@ -282,3 +282,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Harness results are ephemeral. Add `scripts/suite_stamp.py` + scorecard JSON so each harness run is stamped with suite versions and a rollup scorecard for measurable upgrade tracking.
 
+
+## Round 17 — T2-scripts-evals (buff)
+
+**Gap:** harness results ephemeral — no suite stamp/scorecard
+
+**Addition:** Added suite_stamp.py with --harness-json + scorecard outputs + fixtures/eval + docs
+
+**Chars changed:** 6686 (min 1000)
+
+**Commit:** `6aad6d4`
+
+### Ask (r18)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Incumbent can proceed without durable current_research. Add fail-closed fixture + `scripts/anchor_required_gate.py` that FAIL when current_research is missing/empty before explore.
+
