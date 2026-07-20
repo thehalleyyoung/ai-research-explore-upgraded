@@ -95,3 +95,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Campaign freeze fields can drift after the fact. Add `baseline_freeze_check.py` that fingerprints frozen current_research/task/dataset/metric fields and fails when live campaign JSON diverges from the freeze snapshot — enabling resume-safe automated research.
 
+
+## Round 6 — T1-verify (buff)
+
+**Gap:** campaign freeze can drift silently after snapshot
+
+**Addition:** Added baseline_freeze_check.py write-freeze/check + procedure + match/drift fixtures + SKILL
+
+**Chars changed:** 6946 (min 1000)
+
+**Commit:** `dc7396f`
+
+### Ask (r7)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Required explore_outputs files are listed in docs but not enforced as a set. Add `artifact_completeness.py` with a required/optional manifest so automation can fail closed on incomplete campaign bundles before handoff.
+

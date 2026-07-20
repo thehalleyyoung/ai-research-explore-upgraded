@@ -195,3 +195,10 @@ After agreeing campaign inputs, snapshot with
 `python3 scripts/baseline_freeze_check.py --root . write-freeze`. On resume and
 before done, `... check` must PASS. See `references/baseline_freeze_procedure.md`.
 Eval: `python3 evals/run_baseline_freeze_eval.py`.
+
+## Artifact Completeness
+
+Ensure required `explore_outputs/` files exist via
+`python3 scripts/artifact_completeness.py --root .`. Manifest:
+`references/artifact_completeness_manifest.md`. Eval:
+`python3 evals/run_artifact_completeness_eval.py`.
