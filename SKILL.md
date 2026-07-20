@@ -379,3 +379,14 @@ python3 scripts/checkpoint.py read --root .
 
 Writes `.explore_checkpoints/*.json` and updates `campaign_state.json`. See
 `references/checkpoint.md`.
+
+## Resume Campaign
+
+Plan-only resume from latest checkpoint:
+
+```bash
+python3 scripts/resume_campaign.py --root .
+```
+
+Returns PASS / BLOCKED / FAIL with `actions` and `blockers`. See
+`references/resume_campaign.md`.

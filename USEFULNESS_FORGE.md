@@ -520,3 +520,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Explore loops lose progress on interrupt. Add `scripts/checkpoint.py` with write/read/list, `.explore_checkpoints/`, and `campaign_state.json` mirroring so resume has a durable cursor.
+
+## Round 31 — T4-resume (buff)
+
+**Gap:** no durable checkpoint between explore phases
+
+**Addition:** Added checkpoint.py write/read/list + docs + eval + campaign_state mirror
+
+**Chars changed:** 9832 (min 1000)
+
+**Commit:** `61be3d0`
+
+
+### Ask (r32)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Checkpoints exist but agents guess next steps. Add plan-only `resume_campaign.py` that checks artifact health and emits blockers/actions for safe re-entry.
