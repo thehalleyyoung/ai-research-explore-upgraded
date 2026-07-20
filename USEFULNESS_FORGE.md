@@ -775,3 +775,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Metrics scripts lack offline with/without fixtures. Add evals/fixtures/metrics trees and an eval proving rollup score separation.
+
+## Round 46 — T5-metrics (buff)
+
+**Gap:** no with/without metrics eval fixtures
+
+**Addition:** Added metrics with/without fixtures + eval + COMPARISON/SKILL docs
+
+**Chars changed:** 3527 (min 1000)
+
+**Commit:** `c0daf2f`
+
+
+### Ask (r47)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Metrics JSON is hard to skim. Add `metrics_dashboard.py` rendering `metrics/DASHBOARD.md` plus a committed template for handoff reviews.

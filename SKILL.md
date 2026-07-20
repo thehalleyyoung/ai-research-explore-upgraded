@@ -513,3 +513,11 @@ for measured deltas vs incumbent.
 - `evals/fixtures/metrics/without_metrics` — empty baseline
 
 See `references/metrics_fixtures.md`.
+
+## Metrics Dashboard
+
+```bash
+python3 scripts/metrics_dashboard.py --root . --refresh
+```
+
+Writes `metrics/DASHBOARD.md`. Template: `references/metrics_dashboard_template.md`.
