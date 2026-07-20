@@ -367,3 +367,15 @@ Missing or incomplete dual-install destinations use codes `DESTINATION_MISSING`,
 Host metadata lives in `agents/openai.yaml` (argument_hint, invocation_examples,
 install script pointers, icons). Keep it synced with SKILL frontmatter. See
 `references/agent_yaml_polish.md`.
+
+## Checkpoints
+
+Persist explore progress between phases:
+
+```bash
+python3 scripts/checkpoint.py write --root . --campaign-id ID --phase explore --status partial
+python3 scripts/checkpoint.py read --root .
+```
+
+Writes `.explore_checkpoints/*.json` and updates `campaign_state.json`. See
+`references/checkpoint.md`.

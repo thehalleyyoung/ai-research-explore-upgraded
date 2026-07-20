@@ -503,3 +503,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Agent YAML was a thin prompt stub. Polish `agents/openai.yaml` with invocation examples, install/uninstall/doctor/smoke pointers, icons, and sync rules so host UIs expose the full T3 install UX.
+
+## Round 30 — T3-install-ux (buff)
+
+**Gap:** agent yaml thin; host UI misses install UX
+
+**Addition:** Polished agents/openai.yaml with install pointers + icons + docs + eval; closed T3
+
+**Chars changed:** 5660 (min 1000)
+
+**Commit:** `3825c52`
+
+
+### Ask (r31)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Explore loops lose progress on interrupt. Add `scripts/checkpoint.py` with write/read/list, `.explore_checkpoints/`, and `campaign_state.json` mirroring so resume has a durable cursor.
