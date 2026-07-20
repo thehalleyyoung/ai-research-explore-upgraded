@@ -269,3 +269,7 @@ Fail-closed without durable `current_research`: `python3 scripts/anchor_required
 ## Fair Comparison Violations
 
 `python3 scripts/fair_comparison_violations.py --freeze ... --candidate ...` fails on metric/split/baseline/dataset drift. See `references/fair_comparison_violations.md`. Eval: `python3 evals/run_fair_comparison_eval.py`.
+
+## Comparison Docs
+
+See `COMPARISON.md` for with/without vs incumbent and `evals/README.md` for the fixture map. Run `python3 evals/run_harness.py` to replay.

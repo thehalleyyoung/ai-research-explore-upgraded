@@ -316,3 +316,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Fair-comparison violations are advisory. Add `scripts/fair_comparison_violations.py` with fixtures that FAIL on mismatched metric/split/baseline between candidate and freeze.
 
+
+## Round 19 — T2-scripts-evals (buff)
+
+**Gap:** fair-comparison violations are advisory not fail-closed
+
+**Addition:** Added fair_comparison_violations.py + ok/bad fixtures + eval + docs
+
+**Chars changed:** 3179 (min 1000)
+
+**Commit:** `a4dd2dd`
+
+### Ask (r20)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Document with/without vs incumbent clearly. Expand COMPARISON.md and evals/README with harness usage, fixture map, and honest non-claims so adopters see the upgrade surface.
+

@@ -19,3 +19,11 @@ bash install.sh ai-research-explore-upgraded
 ## Upstream
 
 See `UPSTREAM.md`. Upgrade plan: `UPGRADE_PLAN.md`. Forge log: `USEFULNESS_FORGE.md`.
+
+## Eval harness
+
+```bash
+python3 evals/run_harness.py
+```
+
+See `COMPARISON.md` for with/without vs incumbent and honest non-claims.
