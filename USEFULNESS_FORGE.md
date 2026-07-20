@@ -792,3 +792,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Metrics JSON is hard to skim. Add `metrics_dashboard.py` rendering `metrics/DASHBOARD.md` plus a committed template for handoff reviews.
+
+## Round 47 — T5-metrics (buff)
+
+**Gap:** no human-readable metrics dashboard
+
+**Addition:** Added metrics_dashboard.py + DASHBOARD template + docs + eval
+
+**Chars changed:** 6972 (min 1000)
+
+**Commit:** `7672f18`
+
+
+### Ask (r48)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Suite scorecards ignore usefulness metrics. Extend `suite_stamp.py` to embed metrics/*.json into scorecard v2 with usefulness_score fields and `--refresh-metrics`.

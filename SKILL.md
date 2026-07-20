@@ -521,3 +521,9 @@ python3 scripts/metrics_dashboard.py --root . --refresh
 ```
 
 Writes `metrics/DASHBOARD.md`. Template: `references/metrics_dashboard_template.md`.
+
+## Suite Stamp Metrics Merge
+
+`suite_stamp.py` scorecard v2 embeds `metrics/*.json` and surfaces
+`usefulness_score` / `usefulness_overall`. Use `--refresh-metrics` to rebuild
+rollup+scorecard before stamping. See `references/scorecard_metrics_merge.md`.

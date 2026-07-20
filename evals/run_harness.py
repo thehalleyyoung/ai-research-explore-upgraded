@@ -48,6 +48,7 @@ DEFAULT_SUITES = [
     "evals/run_comparison_metrics_eval.py",
     "evals/run_metrics_fixtures_eval.py",
     "evals/run_metrics_dashboard_eval.py",
+    "evals/run_scorecard_metrics_merge_eval.py",
 ]
 
 def run_suite(root: Path, rel: str) -> dict:
