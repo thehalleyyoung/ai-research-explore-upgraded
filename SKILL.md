@@ -315,3 +315,7 @@ Full schema: `references/slash_args_schema.md`.
 ## Doctor
 
 Run `python3 scripts/doctor.py` after install to verify package scripts and dual-install destinations. See `references/doctor.md`.
+
+## First-Run Campaign Template
+
+Copy `templates/campaign.default.json` to `campaign.json`, replace `REPLACE_*` fields, validate, freeze, then explore. See `references/first_run_ux.md` and `templates/README.md`.

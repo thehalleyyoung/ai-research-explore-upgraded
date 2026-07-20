@@ -401,3 +401,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Users cannot tell if install/scripts are healthy. Add `scripts/doctor.py` that checks dual-install destinations, required scripts, and py_compile status without performing installs.
 
+
+## Round 24 — T3-install-ux (buff)
+
+**Gap:** no install health doctor — broken dual-install silent
+
+**Addition:** Added scripts/doctor.py read-only health check + docs + eval
+
+**Chars changed:** 3822 (min 1000)
+
+**Commit:** `52cb8c9`
+
+### Ask (r25)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** First-run UX is unclear. Add `templates/campaign.default.json` plus first-run procedure in README/SKILL so a new automated research campaign can freeze from a known-good template.
+

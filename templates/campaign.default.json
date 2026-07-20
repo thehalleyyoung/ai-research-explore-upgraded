@@ -1,0 +1,11 @@
+{
+  "current_research": "commit:REPLACE_WITH_ANCHOR",
+  "task_family": "REPLACE_TASK_FAMILY",
+  "dataset": "REPLACE_DATASET",
+  "benchmark": "REPLACE_BENCHMARK",
+  "evaluation_source": "REPLACE_EVAL_SOURCE",
+  "sota_reference": "arxiv:REPLACE_OR_URL",
+  "compute_budget": "REPLACE_BUDGET",
+  "notes": "Copy to campaign.json, replace REPLACE_* fields, then validate + freeze.",
+  "novelty_proven": false
+}

@@ -54,3 +54,16 @@ See `COMPARISON.md` for with/without vs incumbent.
 ## Upstream
 
 See `UPSTREAM.md`. Upgrade plan: `UPGRADE_PLAN.md`. Forge log: `USEFULNESS_FORGE.md`.
+
+## First run
+
+```bash
+bash install.sh ai-research-explore-upgraded
+python3 scripts/doctor.py
+cp templates/campaign.default.json campaign.json
+# edit REPLACE_* fields, then:
+python3 scripts/campaign_schema_validate.py --campaign campaign.json
+python3 scripts/baseline_freeze_check.py --root . write-freeze
+```
+
+Details: `references/first_run_ux.md` and `templates/README.md`.
