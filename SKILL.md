@@ -188,3 +188,10 @@ Before novelty-adjacent language, write `explore_outputs/LITERATURE_CONTRAST.md`
 and run `python3 scripts/literature_contrast_gate.py --root .`. See
 `references/literature_contrast_gate.md`. This is packaging verification, not
 novelty proof. Eval: `python3 evals/run_literature_contrast_eval.py`.
+
+## Baseline Freeze Check
+
+After agreeing campaign inputs, snapshot with
+`python3 scripts/baseline_freeze_check.py --root . write-freeze`. On resume and
+before done, `... check` must PASS. See `references/baseline_freeze_procedure.md`.
+Eval: `python3 evals/run_baseline_freeze_eval.py`.

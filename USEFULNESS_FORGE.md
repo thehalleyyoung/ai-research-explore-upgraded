@@ -78,3 +78,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Incumbent treats literature contrast as narrative optional. Add `literature_contrast_gate.py` requiring an explicit contrast artifact with cited seeds, overlap notes, and non-novelty disclaimer before any novelty-adjacent language — still without proving novelty.
 
+
+## Round 5 — T1-verify (buff)
+
+**Gap:** literature contrast is optional narrative; novelty language unconstrained
+
+**Addition:** Added literature_contrast_gate.py + reference procedure + pass/fail fixtures + SKILL section
+
+**Chars changed:** 5560 (min 1000)
+
+**Commit:** `86527b6`
+
+### Ask (r6)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Campaign freeze fields can drift after the fact. Add `baseline_freeze_check.py` that fingerprints frozen current_research/task/dataset/metric fields and fails when live campaign JSON diverges from the freeze snapshot — enabling resume-safe automated research.
+

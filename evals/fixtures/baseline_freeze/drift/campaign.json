@@ -1,0 +1,9 @@
+{
+  "current_research": "commit:abcdef1",
+  "task_family": "image-cls",
+  "dataset": "cifar100",
+  "benchmark": "top1",
+  "evaluation_source": "local-val",
+  "sota_reference": "arxiv:xxxx",
+  "compute_budget": "2gpuh"
+}

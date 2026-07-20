@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "id": "match",
+      "root": "match",
+      "expect": "PASS"
+    },
+    {
+      "id": "drift",
+      "root": "drift",
+      "expect": "FAIL"
+    }
+  ]
+}
