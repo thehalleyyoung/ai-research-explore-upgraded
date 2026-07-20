@@ -220,3 +220,17 @@ python3 scripts/pre_done_status.py --root .
 
 Human checklist: `references/pre_done_verify.md`. Eval:
 `python3 evals/run_pre_done_status_eval.py`.
+
+## Verify Phase (orchestrator closeout)
+
+After `write_outputs` / artifact writes, run the verify phase before closeout:
+
+```bash
+python3 scripts/verify_phase.py --root . --require-smoke --require-claim-ledger
+# or
+bash scripts/run_verify_after_explore.sh .
+```
+
+Integration notes: `references/verify_phase_integration.md`. Keep
+`orchestrate_explore.py` for planning/execution; append verify_phase as the
+independent closeout gate. Eval: `python3 evals/run_verify_phase_eval.py`.

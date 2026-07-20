@@ -146,3 +146,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Agents still need a single pre-done checklist that surfaces which gates passed. Add `references/pre_done_verify.md` plus `scripts/pre_done_status.py` that runs the verify suite and prints a consolidated PASS/FAIL board before any done language.
 
+
+## Round 9 — T1-verify (buff)
+
+**Gap:** no single pre-done checklist consolidating verify gates
+
+**Addition:** Added pre_done_verify.md + pre_done_status.py suite runner + ready/not_ready fixtures + SKILL
+
+**Chars changed:** 5752 (min 1000)
+
+**Commit:** `dd9bc64`
+
+### Ask (r10)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Verification gates exist as scripts but incumbent orchestration has no verify phase. Add `scripts/verify_phase.py` wrapper (and SKILL/docs) that orchestrate_explore-compatible flows must invoke before closeout, with an eval proving the wrapper chains gates.
+

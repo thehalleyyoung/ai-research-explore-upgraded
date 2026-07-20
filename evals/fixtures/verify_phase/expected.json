@@ -1,0 +1,19 @@
+{
+  "cases": [
+    {
+      "id": "pass",
+      "root": "pass",
+      "args": [
+        "--require-smoke",
+        "--require-claim-ledger"
+      ],
+      "expect": "PASS"
+    },
+    {
+      "id": "fail",
+      "root": "fail",
+      "args": [],
+      "expect": "FAIL"
+    }
+  ]
+}

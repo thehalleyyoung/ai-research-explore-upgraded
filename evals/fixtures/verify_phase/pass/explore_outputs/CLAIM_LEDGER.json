@@ -1,0 +1,12 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "text": "smoke",
+      "status": "verified",
+      "evidence": [
+        "smoke"
+      ]
+    }
+  ]
+}
