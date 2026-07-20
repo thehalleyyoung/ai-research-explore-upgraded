@@ -333,3 +333,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Document with/without vs incumbent clearly. Expand COMPARISON.md and evals/README with harness usage, fixture map, and honest non-claims so adopters see the upgrade surface.
 
+
+## Round 20 — T2-scripts-evals (buff)
+
+**Gap:** no clear with/without comparison docs vs incumbent
+
+**Addition:** Expanded COMPARISON.md + evals/README fixture map + README harness pointer + docs eval
+
+**Chars changed:** 3433 (min 1000)
+
+**Commit:** `2438188`
+
+### Ask (r21)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Dual-install exists but post-install verification is thin. Harden install.sh to verify SKILL.md + key scripts in both Claude and Cursor destinations and emit an install receipt.
+

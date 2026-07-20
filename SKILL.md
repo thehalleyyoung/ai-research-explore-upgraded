@@ -273,3 +273,7 @@ Fail-closed without durable `current_research`: `python3 scripts/anchor_required
 ## Comparison Docs
 
 See `COMPARISON.md` for with/without vs incumbent and `evals/README.md` for the fixture map. Run `python3 evals/run_harness.py` to replay.
+
+## Dual-Install Verification
+
+Use `bash install.sh ai-research-explore-upgraded` — verifies SKILL.md and key scripts in both Claude and Cursor destinations. See `references/dual_install_verify.md`.

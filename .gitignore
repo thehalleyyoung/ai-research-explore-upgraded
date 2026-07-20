@@ -4,3 +4,4 @@ __pycache__/
 **/VERIFY_PHASE_REPORT.json
 **/VERIFY_GATE_REPORT.json
 evals/review/
+forge/install_receipt.json
