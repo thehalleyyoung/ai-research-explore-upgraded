@@ -1,0 +1,6 @@
+{
+  "metric": "top1",
+  "split": "val",
+  "baseline": "commit:abc",
+  "dataset": "cifar10"
+}

@@ -299,3 +299,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Incumbent can proceed without durable current_research. Add fail-closed fixture + `scripts/anchor_required_gate.py` that FAIL when current_research is missing/empty before explore.
 
+
+## Round 18 — T2-scripts-evals (buff)
+
+**Gap:** can proceed without durable current_research — fail-open
+
+**Addition:** Added anchor_required_gate.py + with/missing/empty fixtures + eval + docs
+
+**Chars changed:** 3413 (min 1000)
+
+**Commit:** `1bdc146`
+
+### Ask (r19)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Fair-comparison violations are advisory. Add `scripts/fair_comparison_violations.py` with fixtures that FAIL on mismatched metric/split/baseline between candidate and freeze.
+

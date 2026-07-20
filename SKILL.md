@@ -265,3 +265,7 @@ See `references/idea_rank_replay.md`. Eval: `python3 evals/run_idea_rank_replay_
 ## Anchor Required Gate
 
 Fail-closed without durable `current_research`: `python3 scripts/anchor_required_gate.py --campaign campaign.json`. See `references/anchor_required_gate.md`. Eval: `python3 evals/run_anchor_required_eval.py`.
+
+## Fair Comparison Violations
+
+`python3 scripts/fair_comparison_violations.py --freeze ... --candidate ...` fails on metric/split/baseline/dataset drift. See `references/fair_comparison_violations.md`. Eval: `python3 evals/run_fair_comparison_eval.py`.

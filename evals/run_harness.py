@@ -24,6 +24,7 @@ DEFAULT_SUITES = [
     "evals/run_smoke_e2e_eval.py",
     "evals/run_suite_stamp_eval.py",
     "evals/run_anchor_required_eval.py",
+    "evals/run_fair_comparison_eval.py",
 ]
 
 def run_suite(root: Path, rel: str) -> dict:

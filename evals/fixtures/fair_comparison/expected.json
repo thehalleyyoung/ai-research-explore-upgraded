@@ -1,0 +1,14 @@
+{
+  "cases": [
+    {
+      "id": "ok",
+      "candidate": "candidate_ok.json",
+      "expect": "PASS"
+    },
+    {
+      "id": "bad",
+      "candidate": "candidate_bad.json",
+      "expect": "FAIL"
+    }
+  ]
+}
