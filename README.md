@@ -102,3 +102,7 @@ python3 scripts/baseline_freeze_check.py --root . check
 ```
 
 Details: `references/resume_procedure.md`.
+
+## Usefulness
+
+See [`USEFULNESS.md`](USEFULNESS.md) for the end-state summary vs incumbent.

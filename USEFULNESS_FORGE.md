@@ -809,3 +809,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Suite scorecards ignore usefulness metrics. Extend `suite_stamp.py` to embed metrics/*.json into scorecard v2 with usefulness_score fields and `--refresh-metrics`.
+
+## Round 48 — T5-metrics (buff)
+
+**Gap:** scorecard ignores usefulness metrics
+
+**Addition:** Extended suite_stamp scorecard v2 to embed metrics + --refresh-metrics + docs + eval
+
+**Chars changed:** 5733 (min 1000)
+
+**Commit:** `7908b63`
+
+
+### Ask (r49)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Fifty forge rounds are hard to skim. Add durable `USEFULNESS.md` summarizing theme outcomes, operator recipe, measured signals, and honest non-claims for adopters.
