@@ -1,0 +1,16 @@
+{
+  "cases": [
+    {
+      "id": "ok",
+      "seed": "seed_ok.json",
+      "expect_count": 2,
+      "expect": "PASS"
+    },
+    {
+      "id": "empty_ok",
+      "seed": "seed_empty.json",
+      "expect_count": 0,
+      "expect": "PASS"
+    }
+  ]
+}

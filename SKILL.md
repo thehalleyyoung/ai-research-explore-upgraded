@@ -245,3 +245,7 @@ See `references/campaign_schema_validation.md`. Eval: `python3 evals/run_campaig
 Offline deterministic ranking for fixtures:
 `python3 scripts/idea_rank_replay.py --ideas-json ideas.json --expect-top <id>`.
 See `references/idea_rank_replay.md`. Eval: `python3 evals/run_idea_rank_replay_eval.py`.
+
+## Source Lookup Mock Tests
+
+`python3 scripts/source_lookup_mock_test.py --seed seed.json` — offline inventory shape. See `references/source_lookup_mock.md`. Eval: `python3 evals/run_source_lookup_mock_eval.py`.

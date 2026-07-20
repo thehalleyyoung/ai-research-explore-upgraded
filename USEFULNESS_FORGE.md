@@ -214,3 +214,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Idea ranking in the incumbent is agent-judged and non-replayable. Add `scripts/idea_rank_replay.py` with a deterministic scoring fixture so ranking outcomes can be regression-tested offline.
 
+
+## Round 13 — T2-scripts-evals (buff)
+
+**Gap:** idea ranking is agent-judged and non-replayable
+
+**Addition:** Added idea_rank_replay.py deterministic scorer + fixtures + eval + docs
+
+**Chars changed:** 3935 (min 1000)
+
+**Commit:** `1548200`
+
+### Ask (r14)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Source lookup depends on live providers. Add a mock provider fixture + `scripts/source_lookup_mock_test.py` so lookup inventory shape is tested offline without network.
+
