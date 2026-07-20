@@ -74,3 +74,8 @@ Never say done until `verify_phase` PASS. Resume does not skip verify gates.
 - Ignoring BLOCKED missing artifacts.
 - Claiming resume success without a new checkpoint.
 - Skipping fair-comparison / claim ledger on resumed verify.
+
+### Idempotent re-entry
+
+Before continuing a phase, run `scripts/idempotent_reentry.py` so completed
+phases are not clobbered. See `references/idempotent_reentry.md`.

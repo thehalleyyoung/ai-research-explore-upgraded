@@ -37,6 +37,7 @@ DEFAULT_SUITES = [
     "evals/run_resume_procedure_eval.py",
     "evals/run_failure_taxonomy_eval.py",
     "evals/run_recover_artifacts_eval.py",
+    "evals/run_idempotent_reentry_eval.py",
 ]
 
 def run_suite(root: Path, rel: str) -> dict:

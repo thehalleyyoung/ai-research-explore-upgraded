@@ -605,3 +605,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Missing artifacts force full re-runs. Add `recover_artifacts.py` inventory/backup/restore with checkpoint rewrite so partial progress can be salvaged.
+
+## Round 36 — T4-resume (buff)
+
+**Gap:** missing artifacts force full re-runs; no recovery
+
+**Addition:** Added recover_artifacts.py inventory/backup/restore + docs + eval
+
+**Chars changed:** 8347 (min 1000)
+
+**Commit:** `501d795`
+
+
+### Ask (r37)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Agents re-enter completed phases and clobber artifacts. Add `idempotent_reentry.py` that SKIP/REFUSE duplicate or regressive phase work unless `--force`.

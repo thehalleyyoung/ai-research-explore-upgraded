@@ -438,3 +438,13 @@ python3 scripts/recover_artifacts.py restore --root . --key explore_outputs --pa
 ```
 
 See `references/partial_artifact_recovery.md`.
+
+## Idempotent Re-Entry
+
+Before starting a phase:
+
+```bash
+python3 scripts/idempotent_reentry.py --root . --phase explore
+```
+
+`SKIP` if already ok; `REFUSE` on phase regression. See `references/idempotent_reentry.md`.
