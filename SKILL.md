@@ -483,3 +483,13 @@ python3 scripts/usefulness_scorecard.py --root . --run-rollup
 
 Five-dimension scorecard → `metrics/usefulness_scorecard.json`. See
 `references/usefulness_scorecard.md`.
+
+## Budget / Latency Tracking
+
+```bash
+python3 scripts/budget_track.py init --root .
+python3 scripts/budget_track.py add --root . --wall-minutes 5 --runs 1
+python3 scripts/budget_track.py check --root .
+```
+
+See `references/budget_track.md`.

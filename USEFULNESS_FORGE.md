@@ -707,3 +707,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Rollup alone is opaque. Add a five-dimension `usefulness_scorecard.py` (verification, resumability, install_ux, measurability, honesty) with a clear PASS threshold.
+
+## Round 42 — T5-metrics (buff)
+
+**Gap:** rollup opaque; no dimensional usefulness scorecard
+
+**Addition:** Added usefulness_scorecard.py five-dimension card + docs + eval
+
+**Chars changed:** 6861 (min 1000)
+
+**Commit:** `846e099`
+
+
+### Ask (r43)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Campaigns overrun wall time and cost silently. Add `budget_track.py` init/add/check with latency snapshots and BUDGET_EXHAUSTED fail-closed checks.
