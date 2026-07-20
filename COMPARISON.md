@@ -2,104 +2,102 @@
 
 Incumbent: `lllllllama/rigorpilot-skills@ai-research-explore`
 
-## With this upgrade
+This upgraded skill is for **automated software research** packaging: freeze →
+explore → verify with fail-closed gates, dual-install UX, resume, and measured
+usefulness. It does **not** prove novelty, SOTA, or trusted reproduction.
+
+## Capability matrix (all themes)
 
 | Capability | Incumbent | Upgraded |
 |------------|-----------|----------|
 | False-done gate | Artifacts exist ⇒ stop | `verify_gate` / `verify_phase` fail-closed |
 | Claim↔evidence | Free-form prose | `CLAIM_LEDGER.json` + audit |
-| Comparability | Report file optional substance | Token + fair-comparison checkers |
-| Smoke | Policy prose | Executable `smoke_gate` |
+| Comparability | Report optional | Token + fair-comparison checkers |
+| Smoke | Policy prose | Executable `smoke_gate` / `smoke_e2e` |
 | Evals | None | Unified `evals/run_harness.py` + scorecard |
-| Campaign schema | Spec markdown | `campaign_schema_validate` goldens |
+| Campaign schema | Spec markdown | `campaign_schema_validate` + goldens |
 | Anchor required | Procedural | `anchor_required_gate` fail-closed |
-| Install UX | Partial | Dual-install path (T3) |
-
-## With vs without (local fixtures)
-
-- **With gates:** `evals/fixtures/verify_gate/with_gate` → PASS
-- **Without gates:** `evals/fixtures/verify_gate/without_gate` → FAIL
-- **Missing anchor:** `evals/fixtures/anchor_required/missing_anchor.json` → FAIL
-- **Fair comparison drift:** `evals/fixtures/fair_comparison/candidate_bad.json` → FAIL
-
-```bash
-python3 evals/run_harness.py
-python3 scripts/suite_stamp.py --harness-json path/to/harness.json
-```
-
-## Honest non-claims
-
-This upgrade does **not** prove novelty, SOTA, or trusted reproduction. It makes
-automated software research **auditable and fail-closed** where the incumbent is
-prompt-shaped and untested.
+| Dual-install | Partial | `install.sh` + receipt + REQUIRED_REL verify |
+| Uninstall | None | `uninstall.sh` look-alike safety |
+| Doctor / smoke | None | `doctor.py` + `post_install_smoke.py` |
+| Slash args | One-liner | Schema + `validate_args.py` + agent YAML |
+| First-run | Tribal | `templates/campaign.default.json` |
+| Checkpoints | None | `checkpoint.py` + `campaign_state` schema |
+| Resume plan | Guesswork | `resume_campaign.py` PASS/BLOCKED/FAIL |
+| Failure taxonomy | Unstructured | `classify_failure.py` + taxonomy table |
+| Artifact recovery | Full re-run | `recover_artifacts.py` backup/restore |
+| Idempotent re-entry | Clobber risk | `idempotent_reentry.py` SKIP/REFUSE |
+| Orchestrate wire | Side scripts | `--resume` / `--write-checkpoint` |
+| Orphan cleanup | Manual | `orphan_run_cleanup.py` |
+| Metrics rollup | None | `metrics_rollup.py` usefulness_score |
+| Usefulness card | None | 5-dimension `usefulness_scorecard.py` |
+| Budgets | Prompt-only | `budget_track.py` + `BUDGET_EXHAUSTED` |
+| Idea hit-rate | Anecdotal | `idea_hit_rate.py` |
+| Dashboard | None | `metrics_dashboard.py` → DASHBOARD.md |
+| Scorecard merge | Suites only | scorecard v2 embeds metrics |
+| End-state summary | None | `USEFULNESS.md` |
 
 ## Install UX (T3)
 
 | Capability | Incumbent | Upgraded |
 |------------|-----------|----------|
 | Dual-install | Partial / undocumented | `install.sh` → Claude + Cursor |
-| Post-verify | Often absent | REQUIRED_REL check + `forge/install_receipt.json` |
+| Post-verify | Often absent | REQUIRED_REL + `forge/install_receipt.json` |
 | Health doctor | None | `scripts/doctor.py` |
 | Post-install smoke | None | `scripts/post_install_smoke.py` |
 | Args validation | Prompt-shaped | `scripts/validate_args.py` |
 | Uninstall | None | `uninstall.sh` with look-alike safety |
 | First-run template | None | `templates/campaign.default.json` |
-| Slash examples | One-liner | README + `slash_invocation_examples.md` + frontmatter hint |
+| Slash examples | One-liner | README + docs + frontmatter hint |
+| Destination errors | Cryptic | `DESTINATION_*` codes + catalog |
 
 ### Missing destination error catalog
 
 | Symptom | Emitter | Remediation |
 |---------|---------|-------------|
-| Claude/Cursor dest missing after install | `install.sh` verify / smoke | Re-run `bash install.sh <name>` |
-| Dest incomplete (no SKILL.md) | `install.sh` `MISSING in …` | Uninstall then install; check disk perms on `~/.claude/skills` |
-| Doctor dest FAIL | `doctor.py` | `uninstall.sh` then `install.sh`; confirm `--name` |
-| Smoke dest message | `post_install_smoke.py` | Explicit `Run: bash install.sh <name>` in JSON `message` |
-| Wrong-skill uninstall refuse | `uninstall.sh` | Fix `--name` or use `--force` only if intentional |
+| Dest missing after install | install/smoke | `bash install.sh <name>` |
+| Dest incomplete | `DESTINATION_INCOMPLETE` | uninstall → install |
+| Doctor dest FAIL | `doctor.py` | fix `--name` or reinstall |
+| Wrong-skill uninstall refuse | `uninstall.sh` | correct name or `--force` |
 
-### Agent checklist after install
+See `references/install_error_catalog.md`.
 
-1. `python3 scripts/doctor.py`
-2. `python3 scripts/post_install_smoke.py` (or `--skip-dest` in CI)
-3. `python3 scripts/validate_args.py --schema`
-4. Only then copy `templates/campaign.default.json` and freeze
+## Resume (T4)
 
-Incumbent leaves these as tribal knowledge; upgraded packages them as executable gates.
-
-## Resume fixtures (T4)
-
-- **With checkpoint:** `evals/fixtures/resume/with_checkpoint` → `resume_campaign` PASS/BLOCKED
-- **Without checkpoint:** `evals/fixtures/resume/without_checkpoint` → FAIL
+| Fixture / tool | Path | Expectation |
+|----------------|------|-------------|
+| With checkpoint | `evals/fixtures/resume/with_checkpoint` | resume PASS/BLOCKED |
+| Without checkpoint | `evals/fixtures/resume/without_checkpoint` | FAIL |
+| Checkpoint CLI | `scripts/checkpoint.py` | write/read/list |
+| Resume plan | `scripts/resume_campaign.py` | actions + blockers |
+| Orchestrate flags | `--resume` `--write-checkpoint` | soft-wired |
 
 ```bash
 python3 evals/run_resume_fixtures_eval.py
+python3 scripts/resume_campaign.py --root .
 ```
 
 ## Metrics & usefulness (T5)
 
 | Capability | Incumbent | Upgraded |
 |------------|-----------|----------|
-| Metrics rollup | None | `scripts/metrics_rollup.py` → `metrics/rollup.json` |
+| Metrics rollup | None | `metrics_rollup.py` → `metrics/rollup.json` |
 | Usefulness scorecard | None | 5 dimensions via `usefulness_scorecard.py` |
-| Latency/cost budget | Prompt-only | `budget_track.py` init/add/check + `BUDGET_EXHAUSTED` |
-| Idea hit-rate | Anecdotal | `idea_hit_rate.py` (improved/executed) |
-| Dashboard | None | `metrics/DASHBOARD.md` (later round) |
-| Scorecard merge | Suite-only | Metrics shipped into `evals/review/scorecard.json` |
+| Latency/cost budget | Prompt-only | `budget_track.py` init/add/check |
+| Idea hit-rate | Anecdotal | `idea_hit_rate.py` |
+| Dashboard | None | `metrics/DASHBOARD.md` |
+| Scorecard merge | Suite-only | Metrics in `evals/review/scorecard.json` v2 |
 
 ### How to measure a campaign
 
 ```bash
 python3 scripts/budget_track.py init --root .
-# … explore …
 python3 scripts/idea_hit_rate.py --root . --executed-id … --improved-id …
 python3 scripts/metrics_rollup.py --root .
 python3 scripts/usefulness_scorecard.py --root . --run-rollup
+python3 scripts/metrics_dashboard.py --root . --refresh
+python3 scripts/suite_stamp.py --root . --refresh-metrics
 ```
-
-### What we still do **not** claim
-
-Metrics here measure **packaging usefulness** (gates, resume, budgets, local
-hit-rate) — not scientific novelty, SOTA, or trusted reproduction. A high
-usefulness_score can coexist with a scientifically null result.
 
 ### Metrics fixtures
 
@@ -109,3 +107,39 @@ usefulness_score can coexist with a scientifically null result.
 ```bash
 python3 evals/run_metrics_fixtures_eval.py
 ```
+
+### What we still do **not** claim
+
+Metrics measure **packaging usefulness** (gates, resume, budgets, local
+hit-rate) — not scientific novelty, SOTA, or trusted reproduction.
+
+## With vs without (local fixtures)
+
+- **With gates:** `evals/fixtures/verify_gate/with_gate` → PASS
+- **Without gates:** `evals/fixtures/verify_gate/without_gate` → FAIL
+- **Missing anchor:** `evals/fixtures/anchor_required/missing_anchor.json` → FAIL
+- **Fair comparison drift:** `evals/fixtures/fair_comparison/candidate_bad.json` → FAIL
+- **Resume with/without:** see Resume section
+- **Metrics with/without:** see Metrics section
+
+```bash
+python3 evals/run_harness.py
+python3 scripts/suite_stamp.py --harness-json path/to/harness.json --refresh-metrics
+```
+
+## Adopter entrypoints
+
+| Need | Start here |
+|------|------------|
+| Why upgrade? | `USEFULNESS.md` |
+| Install | `bash install.sh` → `doctor.py` → `post_install_smoke.py` |
+| First campaign | `templates/campaign.default.json` |
+| Interrupted run | `references/resume_procedure.md` |
+| Measure usefulness | `references/metrics_rollup.md` + dashboard |
+| Full forge history | `USEFULNESS_FORGE.md` |
+
+## Honest non-claims
+
+This upgrade does **not** prove novelty, SOTA, or trusted reproduction. It makes
+automated software research **auditable, resumable, installable, and measurable**
+where the incumbent is prompt-shaped and untested.

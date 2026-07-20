@@ -826,3 +826,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Fifty forge rounds are hard to skim. Add durable `USEFULNESS.md` summarizing theme outcomes, operator recipe, measured signals, and honest non-claims for adopters.
+
+## Round 49 — T5-metrics (buff)
+
+**Gap:** no durable end-state USEFULNESS summary
+
+**Addition:** Added USEFULNESS.md end-state summary + contract docs + README/SKILL links + eval
+
+**Chars changed:** 4690 (min 1000)
+
+**Commit:** `5360db1`
+
+
+### Ask (r50)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** COMPARISON was fragmented across rounds. Rewrite it as a comprehensive T1–T5 capability matrix with install/resume/metrics fixtures, adopter entrypoints, and honest non-claims — closing the forge.

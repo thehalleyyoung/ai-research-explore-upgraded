@@ -532,3 +532,8 @@ rollup+scorecard before stamping. See `references/scorecard_metrics_merge.md`.
 
 End-state adopter summary: `USEFULNESS.md` (themes, recipe, signals, non-claims).
 Contract: `references/usefulness_summary.md`.
+
+## Comprehensive Comparison
+
+Full T1–T5 matrix lives in `COMPARISON.md`. Contract:
+`references/comparison_comprehensive.md`. Pair with `USEFULNESS.md` for narrative.
