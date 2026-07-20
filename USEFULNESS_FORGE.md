@@ -129,3 +129,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Free-form scientific prose can smuggle causal/SOTA claims. Add `scientific_claim_audit.py` plus a checklist reference that scans changelog/summary text for high-risk claim patterns and requires ledger coverage — fail-closed for unaudited claim language.
 
+
+## Round 8 — T1-verify (buff)
+
+**Gap:** free-form prose can smuggle SOTA/causal/novelty claims without audit
+
+**Addition:** Added scientific_claim_audit.py + checklist + clean/risky fixtures + SKILL
+
+**Chars changed:** 5652 (min 1000)
+
+**Commit:** `99e2bc5`
+
+### Ask (r9)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Agents still need a single pre-done checklist that surfaces which gates passed. Add `references/pre_done_verify.md` plus `scripts/pre_done_status.py` that runs the verify suite and prints a consolidated PASS/FAIL board before any done language.
+

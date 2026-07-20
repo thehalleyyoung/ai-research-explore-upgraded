@@ -209,3 +209,14 @@ Scan changelog/summary for SOTA/causal/global/novelty patterns with
 `python3 scripts/scientific_claim_audit.py --root .`. Checklist:
 `references/scientific_claim_checklist.md`. Eval:
 `python3 evals/run_scientific_claim_audit_eval.py`.
+
+## Pre-Done Checklist
+
+Before done language, run the consolidated board:
+
+```bash
+python3 scripts/pre_done_status.py --root .
+```
+
+Human checklist: `references/pre_done_verify.md`. Eval:
+`python3 evals/run_pre_done_status_eval.py`.

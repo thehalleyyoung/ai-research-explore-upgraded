@@ -1,0 +1,4 @@
+# Smoke
+- syntax parse: passed
+- import sanity: passed
+- short-run command: planned
