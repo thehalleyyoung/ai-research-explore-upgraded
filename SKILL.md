@@ -1,6 +1,13 @@
 ---
 name: ai-research-explore-upgraded
-description: Rigor Explore compatible skill slug for meaningful and potentially novel deep learning research candidates. Use when the researcher has chosen the task family, dataset, benchmark, evaluation method, provided SOTA references, and wants candidate-only exploration on top of `current_research` with auditable repo understanding, idea gating, fair comparison, and governed experiments written to `explore_outputs/`. Do not use for README-first trusted reproduction, open-ended direction finding, narrow code-only or run-only exploration, passive repo analysis, verified novelty claims, or implicit experimentation.
+description: Rigor Explore compatible skill for candidate-only automated software research on current_research with verify gates, claim ledgers, eval harnesses, and dual-install UX. Use when freezing campaigns, exploring candidates into explore_outputs, or verifying before done. Do not use for novelty proof, trusted reproduction, or README-first reproduction.
+argument-hint: "[freeze|explore|verify|resume|audit] [campaign fields or flags]"
+metadata:
+  openclaw:
+    emoji: "🔬"
+    requires:
+      bins: ["python3", "bash"]
+compatibility: Requires python3 for verify/eval scripts; dual-install via install.sh
 ---
 
 # ai-research-explore
@@ -281,3 +288,27 @@ Use `bash install.sh ai-research-explore-upgraded` — verifies SKILL.md and key
 ## Slash Invocation
 
 Prefer `/ai-research-explore-upgraded ...` examples in `README.md` and `references/slash_invocation_examples.md` for freeze/explore/verify/resume/audit.
+
+## Slash Args Schema
+
+Natural-language slash args map to intents:
+
+| Intent | Trigger words | Primary action |
+|--------|---------------|----------------|
+| freeze | freeze, campaign | Write/validate campaign.json + baseline freeze |
+| explore | explore, candidate | Orchestrate explore → write_outputs |
+| verify | verify, pre-done | `verify_phase.py` / `pre_done_status.py` |
+| resume | resume, continue | `baseline_freeze_check` then continue |
+| audit | audit, claims | `claim_ledger` + `scientific_claim_audit` |
+
+CLI help (scripts):
+
+```bash
+python3 scripts/verify_gate.py --help
+python3 scripts/verify_phase.py --help
+python3 scripts/campaign_schema_validate.py --help
+python3 scripts/doctor.py --help
+```
+
+Full schema: `references/slash_args_schema.md`.
+

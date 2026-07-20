@@ -367,3 +367,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Slash UX is a one-liner. Expand README with concrete `/ai-research-explore-upgraded` argument examples for campaign freeze, verify, and resume-oriented automated research.
 
+
+## Round 22 — T3-install-ux (buff)
+
+**Gap:** slash UX is a one-liner without concrete arg examples
+
+**Addition:** Expanded README slash examples + slash_invocation_examples.md + docs eval
+
+**Chars changed:** 3312 (min 1000)
+
+**Commit:** `848a710`
+
+### Ask (r23)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Slash args are undocumented in frontmatter. Add args schema + CLI help text in SKILL.md and references/slash_args_schema.md so agents parse freeze/explore/verify/resume/audit intents consistently.
+
