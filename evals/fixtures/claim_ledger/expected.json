@@ -1,0 +1,6 @@
+{
+  "cases": [
+    {"id": "clean", "root": "clean", "expect": "PASS"},
+    {"id": "unverified", "root": "unverified", "expect": "FAIL"}
+  ]
+}

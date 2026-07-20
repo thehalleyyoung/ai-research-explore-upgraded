@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "claims": [
+    {
+      "id": "c-ok",
+      "text": "Smoke passed for candidate patch",
+      "status": "verified",
+      "evidence": ["explore_outputs/TRANSPLANT_SMOKE_REPORT.md"]
+    },
+    {
+      "id": "c-later",
+      "text": "Full eval accuracy lift vs baseline",
+      "status": "deferred",
+      "evidence": ["budget exhausted; deferred to next campaign"]
+    }
+  ]
+}

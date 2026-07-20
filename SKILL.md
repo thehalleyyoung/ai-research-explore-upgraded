@@ -149,3 +149,16 @@ done fail). Run `python3 evals/run_verify_gate_eval.py` to replay PASS/FAIL
 expectations. This gate does not prove novelty; it only blocks incomplete
 evidence packaging before automated software research closes a campaign.
 
+
+## Claim Ledger
+
+Track every scientific claim in `explore_outputs/CLAIM_LEDGER.json` per
+`references/claim_evidence_contract.md`. Prefer atomic claims. Before done:
+
+```bash
+python3 scripts/claim_ledger.py audit --root .
+python3 scripts/verify_gate.py --root . --require-claim-ledger
+```
+
+Statuses allowed at done: `verified`, `retracted`, `deferred`. `verified` requires
+non-empty evidence. Replay fixtures: `python3 evals/run_claim_ledger_eval.py`.
