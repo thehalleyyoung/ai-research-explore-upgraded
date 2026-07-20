@@ -42,6 +42,7 @@ DEFAULT_SUITES = [
     "evals/run_orphan_cleanup_eval.py",
     "evals/run_orchestrate_resume_wire_eval.py",
     "evals/run_metrics_rollup_eval.py",
+    "evals/run_usefulness_scorecard_eval.py",
 ]
 
 def run_suite(root: Path, rel: str) -> dict:

@@ -690,3 +690,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Usefulness is anecdotal. Add `metrics_rollup.py` that aggregates harness/scorecard into a scored `metrics/rollup.json` so campaigns leave measurable evidence.
+
+## Round 41 — T5-metrics (buff)
+
+**Gap:** no usefulness metrics rollup
+
+**Addition:** Added metrics_rollup.py + docs + eval writing metrics/rollup.json
+
+**Chars changed:** 6784 (min 1000)
+
+**Commit:** `9087707`
+
+
+### Ask (r42)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Rollup alone is opaque. Add a five-dimension `usefulness_scorecard.py` (verification, resumability, install_ux, measurability, honesty) with a clear PASS threshold.

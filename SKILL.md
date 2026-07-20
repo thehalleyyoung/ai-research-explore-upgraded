@@ -474,3 +474,12 @@ python3 scripts/metrics_rollup.py --root .
 ```
 
 Writes `metrics/rollup.json` with usefulness_score. See `references/metrics_rollup.md`.
+
+## Usefulness Scorecard
+
+```bash
+python3 scripts/usefulness_scorecard.py --root . --run-rollup
+```
+
+Five-dimension scorecard → `metrics/usefulness_scorecard.json`. See
+`references/usefulness_scorecard.md`.
