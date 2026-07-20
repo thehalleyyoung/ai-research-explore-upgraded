@@ -345,3 +345,14 @@ python3 scripts/validate_args.py --schema
 
 Empty or thin args FAIL closed. See `references/validate_args.md`.
 
+## Post-Install Smoke
+
+After `install.sh` (and after uninstall→reinstall), run:
+
+```bash
+python3 scripts/post_install_smoke.py
+python3 scripts/post_install_smoke.py --skip-dest   # package CI
+```
+
+Missing destinations emit explicit remediations. See `references/post_install_smoke.md`.
+

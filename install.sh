@@ -89,3 +89,5 @@ EOF
 echo "install verified: $CLAUDE_DEST"
 echo "install verified: $CURSOR_DEST"
 echo "receipt: $RECEIPT"
+echo "next: python3 scripts/post_install_smoke.py --name $NAME"
+

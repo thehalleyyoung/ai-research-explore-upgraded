@@ -452,3 +452,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Slash args are accepted without validation. Add `scripts/validate_args.py` that fail-closes empty/thin intents and warns on unknown flags before explore orchestration.
+
+## Round 27 — T3-install-ux (buff)
+
+**Gap:** slash args accepted without validation CLI
+
+**Addition:** Added validate_args.py CLI + docs + eval + SKILL/README wire-in
+
+**Chars changed:** 7671 (min 1000)
+
+**Commit:** `d882b95`
+
+
+### Ask (r28)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Install verify only checks file presence. Add `post_install_smoke.py` that compiles critical scripts, runs doctor skip-dest, validates args schema, and emits clear missing-destination remediations.

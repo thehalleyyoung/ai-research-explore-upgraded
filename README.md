@@ -72,6 +72,7 @@ See `UPSTREAM.md`. Upgrade plan: `UPGRADE_PLAN.md`. Forge log: `USEFULNESS_FORGE
 ```bash
 bash install.sh ai-research-explore-upgraded
 python3 scripts/doctor.py
+python3 scripts/post_install_smoke.py --skip-dest
 cp templates/campaign.default.json campaign.json
 # edit REPLACE_* fields, then:
 python3 scripts/campaign_schema_validate.py --campaign campaign.json
