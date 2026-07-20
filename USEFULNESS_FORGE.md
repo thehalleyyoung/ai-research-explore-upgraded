@@ -248,3 +248,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** write_outputs produces artifacts without schema validation. Add `scripts/write_outputs_schema.py` validating explore_outputs bundle shape with with/without fixtures.
 
+
+## Round 15 — T2-scripts-evals (buff)
+
+**Gap:** write_outputs artifacts lack schema validation
+
+**Addition:** Added write_outputs_schema.py + with/without fixtures + eval + docs
+
+**Chars changed:** 3153 (min 1000)
+
+**Commit:** `f0d977f`
+
+### Ask (r16)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** No offline end-to-end smoke across verify+schema+harness. Add `scripts/smoke_e2e.py` that runs a fixture campaign through schema→completeness→verify_phase without network.
+

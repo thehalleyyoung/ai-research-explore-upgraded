@@ -1,0 +1,9 @@
+{
+  "current_research": "v-current_research",
+  "task_family": "v-task_family",
+  "dataset": "v-dataset",
+  "benchmark": "v-benchmark",
+  "evaluation_source": "v-evaluation_source",
+  "sota_reference": "v-sota_reference",
+  "compute_budget": "v-compute_budget"
+}

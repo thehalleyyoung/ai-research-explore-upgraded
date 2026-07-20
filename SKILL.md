@@ -253,3 +253,7 @@ See `references/idea_rank_replay.md`. Eval: `python3 evals/run_idea_rank_replay_
 ## Write Outputs Schema
 
 `python3 scripts/write_outputs_schema.py --root .` after writes. See `references/write_outputs_schema.md`. Eval: `python3 evals/run_write_outputs_schema_eval.py`.
+
+## Offline Smoke E2E
+
+`python3 scripts/smoke_e2e.py --root <fixture>` chains schema→completeness→verify_phase. See `references/smoke_e2e.md`. Eval: `python3 evals/run_smoke_e2e_eval.py`.
