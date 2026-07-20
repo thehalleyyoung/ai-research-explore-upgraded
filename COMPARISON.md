@@ -65,3 +65,11 @@ prompt-shaped and untested.
 
 Incumbent leaves these as tribal knowledge; upgraded packages them as executable gates.
 
+## Resume fixtures (T4)
+
+- **With checkpoint:** `evals/fixtures/resume/with_checkpoint` → `resume_campaign` PASS/BLOCKED
+- **Without checkpoint:** `evals/fixtures/resume/without_checkpoint` → FAIL
+
+```bash
+python3 evals/run_resume_fixtures_eval.py
+```

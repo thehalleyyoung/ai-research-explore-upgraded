@@ -448,3 +448,12 @@ python3 scripts/idempotent_reentry.py --root . --phase explore
 ```
 
 `SKIP` if already ok; `REFUSE` on phase regression. See `references/idempotent_reentry.md`.
+
+## Resume Fixtures
+
+Offline with/without checkpoint trees:
+
+- `evals/fixtures/resume/with_checkpoint` → resume plan available
+- `evals/fixtures/resume/without_checkpoint` → FAIL (no checkpoint)
+
+See `references/resume_fixtures.md`.

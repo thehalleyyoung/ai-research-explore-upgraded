@@ -622,3 +622,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Agents re-enter completed phases and clobber artifacts. Add `idempotent_reentry.py` that SKIP/REFUSE duplicate or regressive phase work unless `--force`.
+
+## Round 37 — T4-resume (buff)
+
+**Gap:** re-entry clobbers completed phases
+
+**Addition:** Added idempotent_reentry.py SKIP/REFUSE guard + docs + eval
+
+**Chars changed:** 7214 (min 1000)
+
+**Commit:** `0f0750e`
+
+
+### Ask (r38)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Resume paths are untested offline. Add with/without checkpoint fixtures under evals/fixtures/resume and a dedicated eval so harness proves FAIL vs PASS/BLOCKED.
