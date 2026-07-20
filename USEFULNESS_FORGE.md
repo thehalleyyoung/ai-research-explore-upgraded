@@ -163,3 +163,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Verification gates exist as scripts but incumbent orchestration has no verify phase. Add `scripts/verify_phase.py` wrapper (and SKILL/docs) that orchestrate_explore-compatible flows must invoke before closeout, with an eval proving the wrapper chains gates.
 
+
+## Round 10 — T1-verify (buff)
+
+**Gap:** orchestrate_explore has no independent verify closeout phase
+
+**Addition:** Added verify_phase.py wrapper + run_verify_after_explore.sh + integration docs + fixtures; fixed pre_done ready fixture
+
+**Chars changed:** 6984 (min 1000)
+
+**Commit:** `516d415`
+
+### Ask (r11)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Eval runners are scattered. Add a unified `evals/run_harness.py` that discovers fixture suites, runs them deterministically, and emits a machine-readable summary so upgrades are measurable vs the incumbent's untested prose workflow.
+

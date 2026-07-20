@@ -1,3 +1,5 @@
 __pycache__/
 *.pyc
 .DS_Store
+**/VERIFY_PHASE_REPORT.json
+**/VERIFY_GATE_REPORT.json
