@@ -466,3 +466,11 @@ python3 scripts/orphan_run_cleanup.py --root . --apply  # delete orphans
 ```
 
 See `references/orphan_run_cleanup.md`.
+
+## Metrics Rollup
+
+```bash
+python3 scripts/metrics_rollup.py --root .
+```
+
+Writes `metrics/rollup.json` with usefulness_score. See `references/metrics_rollup.md`.

@@ -8,3 +8,4 @@ forge/install_receipt.json
 .explore_checkpoints/
 campaign_state.json
 .explore_artifact_backup/
+metrics/

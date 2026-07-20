@@ -673,3 +673,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Resume tools were side scripts. Wire `--resume` / `--write-checkpoint` / idempotent guards into `orchestrate_explore.py` so the main explore entrypoint participates in checkpoint recovery.
+
+## Round 40 — T4-resume (buff)
+
+**Gap:** orchestrate_explore ignores checkpoint/resume tools
+
+**Addition:** Wired --resume/--write-checkpoint/idempotent guards into orchestrate_explore + docs + eval
+
+**Chars changed:** 7783 (min 1000)
+
+**Commit:** `001fb01`
+
+
+### Ask (r41)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Usefulness is anecdotal. Add `metrics_rollup.py` that aggregates harness/scorecard into a scored `metrics/rollup.json` so campaigns leave measurable evidence.
