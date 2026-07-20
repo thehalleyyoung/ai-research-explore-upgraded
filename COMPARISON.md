@@ -73,3 +73,31 @@ Incumbent leaves these as tribal knowledge; upgraded packages them as executable
 ```bash
 python3 evals/run_resume_fixtures_eval.py
 ```
+
+## Metrics & usefulness (T5)
+
+| Capability | Incumbent | Upgraded |
+|------------|-----------|----------|
+| Metrics rollup | None | `scripts/metrics_rollup.py` → `metrics/rollup.json` |
+| Usefulness scorecard | None | 5 dimensions via `usefulness_scorecard.py` |
+| Latency/cost budget | Prompt-only | `budget_track.py` init/add/check + `BUDGET_EXHAUSTED` |
+| Idea hit-rate | Anecdotal | `idea_hit_rate.py` (improved/executed) |
+| Dashboard | None | `metrics/DASHBOARD.md` (later round) |
+| Scorecard merge | Suite-only | Metrics shipped into `evals/review/scorecard.json` |
+
+### How to measure a campaign
+
+```bash
+python3 scripts/budget_track.py init --root .
+# … explore …
+python3 scripts/idea_hit_rate.py --root . --executed-id … --improved-id …
+python3 scripts/metrics_rollup.py --root .
+python3 scripts/usefulness_scorecard.py --root . --run-rollup
+```
+
+### What we still do **not** claim
+
+Metrics here measure **packaging usefulness** (gates, resume, budgets, local
+hit-rate) — not scientific novelty, SOTA, or trusted reproduction. A high
+usefulness_score can coexist with a scientifically null result.
+

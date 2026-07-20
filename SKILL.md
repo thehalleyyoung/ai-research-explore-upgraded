@@ -501,3 +501,8 @@ python3 scripts/idea_hit_rate.py --root . --executed-id idea-1 --improved-id ide
 ```
 
 Writes `metrics/idea_hit_rate.json`. See `references/idea_hit_rate.md`.
+
+## Comparison Metrics
+
+See `COMPARISON.md` § Metrics & usefulness (T5) and `references/comparison_metrics.md`
+for measured deltas vs incumbent.

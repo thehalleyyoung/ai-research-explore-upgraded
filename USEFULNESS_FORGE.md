@@ -741,3 +741,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Idea success is unmeasured. Add `idea_hit_rate.py` computing improved/executed rates into `metrics/idea_hit_rate.json` for rollup consumption.
+
+## Round 44 — T5-metrics (buff)
+
+**Gap:** idea success unmeasured; no hit-rate metric
+
+**Addition:** Added idea_hit_rate.py + docs + eval writing metrics/idea_hit_rate.json
+
+**Chars changed:** 5891 (min 1000)
+
+**Commit:** `3e31eb1`
+
+
+### Ask (r45)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** COMPARISON lacked a metrics matrix. Add Metrics & usefulness (T5) section with command recipe and explicit non-claims so adopters see measurable upgrade surfaces.
