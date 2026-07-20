@@ -537,3 +537,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** Checkpoints exist but agents guess next steps. Add plan-only `resume_campaign.py` that checks artifact health and emits blockers/actions for safe re-entry.
+
+## Round 32 — T4-resume (buff)
+
+**Gap:** checkpoints lack plan-only resume entrypoint
+
+**Addition:** Added resume_campaign.py plan-only resume + docs + eval
+
+**Chars changed:** 7337 (min 1000)
+
+**Commit:** `61026d7`
+
+
+### Ask (r33)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** campaign_state.json was ad hoc. Add JSON schema + validator + good/bad fixtures so resume pointers fail-closed on drift.

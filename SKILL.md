@@ -390,3 +390,13 @@ python3 scripts/resume_campaign.py --root .
 
 Returns PASS / BLOCKED / FAIL with `actions` and `blockers`. See
 `references/resume_campaign.md`.
+
+## Campaign State Schema
+
+Validate the resume pointer:
+
+```bash
+python3 scripts/campaign_state_validate.py --state campaign_state.json
+```
+
+Schema: `schemas/campaign_state.schema.json`. Docs: `references/campaign_state_schema.md`.

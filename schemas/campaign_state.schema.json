@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skillremix.local/ai-research-explore/campaign_state.schema.json",
+  "title": "CampaignState",
+  "type": "object",
+  "required": ["schema_version", "campaign_id", "phase", "status", "updated_at"],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": { "type": "integer", "minimum": 1 },
+    "campaign_id": { "type": "string", "minLength": 1 },
+    "phase": {
+      "type": "string",
+      "enum": ["init", "freeze", "explore", "verify", "audit", "done", "unknown"]
+    },
+    "status": {
+      "type": "string",
+      "enum": ["ok", "blocked", "failed", "partial", "idle"]
+    },
+    "updated_at": { "type": "string", "minLength": 8 },
+    "last_checkpoint_id": { "type": ["string", "null"] },
+    "last_checkpoint_path": { "type": ["string", "null"] },
+    "cursor": { "type": "object" },
+    "artifacts": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "failure": {
+      "type": ["object", "null"],
+      "properties": {
+        "code": { "type": "string" },
+        "message": { "type": "string" },
+        "taxonomy": { "type": "string" }
+      }
+    },
+    "budgets": {
+      "type": "object",
+      "properties": {
+        "max_ideas": { "type": "integer" },
+        "max_runs": { "type": "integer" },
+        "max_wall_minutes": { "type": "number" }
+      }
+    }
+  }
+}

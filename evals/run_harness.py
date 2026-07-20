@@ -33,6 +33,7 @@ DEFAULT_SUITES = [
     "evals/run_agent_yaml_eval.py",
     "evals/run_checkpoint_eval.py",
     "evals/run_resume_campaign_eval.py",
+    "evals/run_campaign_state_schema_eval.py",
 ]
 
 def run_suite(root: Path, rel: str) -> dict:
