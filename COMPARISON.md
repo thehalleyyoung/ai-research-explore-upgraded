@@ -101,3 +101,11 @@ Metrics here measure **packaging usefulness** (gates, resume, budgets, local
 hit-rate) — not scientific novelty, SOTA, or trusted reproduction. A high
 usefulness_score can coexist with a scientifically null result.
 
+### Metrics fixtures
+
+- **With metrics:** `evals/fixtures/metrics/with_metrics`
+- **Without metrics:** `evals/fixtures/metrics/without_metrics`
+
+```bash
+python3 evals/run_metrics_fixtures_eval.py
+```

@@ -506,3 +506,10 @@ Writes `metrics/idea_hit_rate.json`. See `references/idea_hit_rate.md`.
 
 See `COMPARISON.md` § Metrics & usefulness (T5) and `references/comparison_metrics.md`
 for measured deltas vs incumbent.
+
+## Metrics Fixtures
+
+- `evals/fixtures/metrics/with_metrics` — populated budget/hit-rate/latency
+- `evals/fixtures/metrics/without_metrics` — empty baseline
+
+See `references/metrics_fixtures.md`.

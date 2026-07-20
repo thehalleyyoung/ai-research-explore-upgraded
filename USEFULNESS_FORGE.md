@@ -758,3 +758,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** COMPARISON lacked a metrics matrix. Add Metrics & usefulness (T5) section with command recipe and explicit non-claims so adopters see measurable upgrade surfaces.
+
+## Round 45 — T5-metrics (buff)
+
+**Gap:** COMPARISON lacks metrics usefulness matrix
+
+**Addition:** Added COMPARISON Metrics T5 section + comparison_metrics docs + eval
+
+**Chars changed:** 3583 (min 1000)
+
+**Commit:** `ff8ffe9`
+
+
+### Ask (r46)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Metrics scripts lack offline with/without fixtures. Add evals/fixtures/metrics trees and an eval proving rollup score separation.

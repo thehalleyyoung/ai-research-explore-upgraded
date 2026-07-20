@@ -1,0 +1,6 @@
+{
+  "max_wall_minutes": 60,
+  "max_runs": 5,
+  "max_ideas": 10,
+  "max_estimated_usd": 10
+}
