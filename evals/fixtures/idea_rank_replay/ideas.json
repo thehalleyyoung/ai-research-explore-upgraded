@@ -1,0 +1,25 @@
+{
+  "ideas": [
+    {
+      "id": "low",
+      "expected_gain": 1,
+      "cost": 5,
+      "success_likelihood": 0.2,
+      "patch_surface": 3
+    },
+    {
+      "id": "high",
+      "expected_gain": 4,
+      "cost": 1,
+      "success_likelihood": 0.8,
+      "patch_surface": 1
+    },
+    {
+      "id": "mid",
+      "expected_gain": 3,
+      "cost": 2,
+      "success_likelihood": 0.5,
+      "patch_surface": 2
+    }
+  ]
+}

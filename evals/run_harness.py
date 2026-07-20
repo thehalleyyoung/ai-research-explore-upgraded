@@ -18,6 +18,7 @@ DEFAULT_SUITES = [
     "evals/run_verify_phase_eval.py",
     "evals/run_campaign_schema_eval.py",
     "evals/run_harness_meta_eval.py",
+    "evals/run_idea_rank_replay_eval.py",
 ]
 
 def run_suite(root: Path, rel: str) -> dict:

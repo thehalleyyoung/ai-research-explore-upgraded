@@ -197,3 +197,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Campaign JSON can be malformed while prose still proceeds. Add `scripts/campaign_schema_validate.py` with golden fixtures for valid/invalid freeze schemas so automation fail-closes before expensive explore work.
 
+
+## Round 12 — T2-scripts-evals (buff)
+
+**Gap:** campaign JSON can be malformed while prose still proceeds
+
+**Addition:** Added campaign_schema_validate.py + golden valid/invalid fixtures + harness meta-eval completion + docs
+
+**Chars changed:** 5894 (min 1000)
+
+**Commit:** `aaf8f9e`
+
+### Ask (r13)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Idea ranking in the incumbent is agent-judged and non-replayable. Add `scripts/idea_rank_replay.py` with a deterministic scoring fixture so ranking outcomes can be regression-tested offline.
+
