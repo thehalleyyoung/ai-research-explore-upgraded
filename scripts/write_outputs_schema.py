@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""Validate explore_outputs bundle schema after write_outputs."""
+from __future__ import annotations
+import argparse, json, sys
+from pathlib import Path
+
+REQUIRED_FILES = ("SCIENTIFIC_CHANGELOG.md", "COMPARABILITY_REPORT.md")
+
+def evaluate(root: Path) -> dict:
+    explore = root / "explore_outputs"
+    reasons, checks = [], {}
+    if not explore.is_dir():
+        return {"decision":"FAIL","reasons":["explore_outputs missing"],"gate":"write_outputs_schema"}
+    for name in REQUIRED_FILES:
+        p = explore/name
+        ok = p.is_file() and len(p.read_text(encoding="utf-8").strip()) >= 20
+        checks[name] = "PASS" if ok else "FAIL"
+        if not ok: reasons.append(f"schema missing/thin: {name}")
+    # optional JSON files must parse if present
+    for name in ("CLAIM_LEDGER.json","campaign_meta.json","BASELINE_FREEZE.json"):
+        p = explore/name
+        if p.is_file():
+            try:
+                json.loads(p.read_text(encoding="utf-8")); checks[name]="PASS"
+            except json.JSONDecodeError as e:
+                checks[name]="FAIL"; reasons.append(f"{name} invalid JSON: {e}")
+        else:
+            checks[name]="ABSENT"
+    return {"decision":"PASS" if not reasons else "FAIL","reasons":reasons,"checks":checks,
+            "gate":"write_outputs_schema","version":1}
+
+def main(argv=None)->int:
+    ap=argparse.ArgumentParser(); ap.add_argument("--root", type=Path, default=Path("."))
+    args=ap.parse_args(argv)
+    out=evaluate(args.root.resolve()); print(json.dumps(out, indent=2)); return 0 if out["decision"]=="PASS" else 1
+if __name__=="__main__": raise SystemExit(main())

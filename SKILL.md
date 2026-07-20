@@ -249,3 +249,7 @@ See `references/idea_rank_replay.md`. Eval: `python3 evals/run_idea_rank_replay_
 ## Source Lookup Mock Tests
 
 `python3 scripts/source_lookup_mock_test.py --seed seed.json` — offline inventory shape. See `references/source_lookup_mock.md`. Eval: `python3 evals/run_source_lookup_mock_eval.py`.
+
+## Write Outputs Schema
+
+`python3 scripts/write_outputs_schema.py --root .` after writes. See `references/write_outputs_schema.md`. Eval: `python3 evals/run_write_outputs_schema_eval.py`.

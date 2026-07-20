@@ -231,3 +231,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 
 **Answer:** Source lookup depends on live providers. Add a mock provider fixture + `scripts/source_lookup_mock_test.py` so lookup inventory shape is tested offline without network.
 
+
+## Round 14 — T2-scripts-evals (buff)
+
+**Gap:** source lookup depends on live providers — untestable offline
+
+**Addition:** Added source_lookup_mock_test.py + fixtures + eval + docs
+
+**Chars changed:** 3386 (min 1000)
+
+**Commit:** `d44ce98`
+
+### Ask (r15)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** write_outputs produces artifacts without schema validation. Add `scripts/write_outputs_schema.py` validating explore_outputs bundle shape with with/without fixtures.
+
