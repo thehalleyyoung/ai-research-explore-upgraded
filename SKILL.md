@@ -400,3 +400,21 @@ python3 scripts/campaign_state_validate.py --state campaign_state.json
 ```
 
 Schema: `schemas/campaign_state.schema.json`. Docs: `references/campaign_state_schema.md`.
+
+## Resume Procedure
+
+When a campaign is interrupted or the user says `resume` / `continue`:
+
+1. **Locate** — `python3 scripts/checkpoint.py list|read --root .` and validate
+   `campaign_state.json` via `campaign_state_validate.py`.
+2. **Plan** — `python3 scripts/resume_campaign.py --root .` and honor PASS vs BLOCKED.
+3. **Drift-check** — `baseline_freeze_check` before continuing explore/verify.
+4. **Continue** — resume from `cursor` for the checkpoint `phase` (freeze → explore →
+   verify → audit). Use `orchestrate_explore` only after freeze is sound.
+5. **Checkpoint** — write a new checkpoint at each phase boundary and on interrupt.
+6. **Verify** — resume never authorizes done language; still require `verify_phase`.
+
+Full operator checklist: `references/resume_procedure.md`.
+Related: `references/checkpoint.md`, `references/resume_campaign.md`,
+`references/campaign_state_schema.md`.
+

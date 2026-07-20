@@ -92,3 +92,13 @@ See `references/validate_args.md`.
 ## Agent metadata
 
 See `agents/openai.yaml` and `references/agent_yaml_polish.md`.
+
+## Resume after interrupt
+
+```bash
+python3 scripts/checkpoint.py read --root .
+python3 scripts/resume_campaign.py --root .
+python3 scripts/baseline_freeze_check.py --root . check
+```
+
+Details: `references/resume_procedure.md`.

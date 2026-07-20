@@ -554,3 +554,20 @@ How can I make this fundamentally better/more useful/more likely to be used vs `
 How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
 
 **Answer:** campaign_state.json was ad hoc. Add JSON schema + validator + good/bad fixtures so resume pointers fail-closed on drift.
+
+## Round 33 — T4-resume (buff)
+
+**Gap:** campaign_state.json has no schema or validator
+
+**Addition:** Added campaign_state schema + validator + fixtures + docs + eval
+
+**Chars changed:** 6742 (min 1000)
+
+**Commit:** `f3ec699`
+
+
+### Ask (r34)
+
+How can I make this fundamentally better/more useful/more likely to be used vs `lllllllama/rigorpilot-skills@ai-research-explore` for automated software research?
+
+**Answer:** Resume was a one-liner in slash docs. Add a full SKILL Resume Procedure plus `references/resume_procedure.md` checklist covering locate → plan → drift-check → continue → checkpoint → verify.
