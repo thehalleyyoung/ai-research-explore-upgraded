@@ -202,3 +202,10 @@ Ensure required `explore_outputs/` files exist via
 `python3 scripts/artifact_completeness.py --root .`. Manifest:
 `references/artifact_completeness_manifest.md`. Eval:
 `python3 evals/run_artifact_completeness_eval.py`.
+
+## Scientific Claim Audit
+
+Scan changelog/summary for SOTA/causal/global/novelty patterns with
+`python3 scripts/scientific_claim_audit.py --root .`. Checklist:
+`references/scientific_claim_checklist.md`. Eval:
+`python3 evals/run_scientific_claim_audit_eval.py`.

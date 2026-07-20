@@ -1,0 +1,12 @@
+{
+  "claims": [
+    {
+      "id": "c1",
+      "text": "small accuracy delta on frozen split",
+      "status": "deferred",
+      "evidence": [
+        "smoke"
+      ]
+    }
+  ]
+}
